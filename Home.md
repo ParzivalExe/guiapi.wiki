@@ -1,6 +1,6 @@
 Welcome to the guiapi wiki!
 
-![Banner](https://media-elerium.cursecdn.com/attachments/202/456/guiapi-thumpnail.png)  
+(GuiAPI has been updated to version 2.0. See how it differs from 1.x [here](Version 2.0))
 
 ## Table of Contents
   0. [Home](Home)
