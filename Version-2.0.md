@@ -99,3 +99,17 @@ In the Gui-Class there are several minor renaming's and one more prominent chang
 
 1. `option1String` and `option1Item` are now both combined in `yesSettingMeta` (like this: `new ComponentMeta(option1String, option1Item)`). To set `yesSettingMeta` call `setYesSettingMeta(ComponentMeta) {...}`
 2. `option2String` and `option2Item` are now both combined in `noSettingMeta` (like this: new `ComponentMeta(option2String, option2Item)`). To set `noSettingMeta` call `setNoSettingMeta(ComponentMeta) {...}`
+
+---
+
+#### Events
+
+1. `NoOptionClickEvent` **->** `NoOptionClickedEvent`
+2. `YesOptionClickEvent` **->** `YesOptionClickedEvent`
+3. `YesNoSettingClickedEvent` & `YesSettingChooseEvent` & `NoSettingChooseEvent` **->** `YesNoSettingChosenEvent`
+
+And this concludes all the mayor outward-facing changes I could find. If you have more, I would be more than happy for you to [post it as an issue](https://github.com/ParzivalExe/guiapi/issues) so that I can add it to this list and potentially even help you solve the compatibility-issue if you can't find a solution by yourself 😉
+
+Now you know everything there is to know about **GuiAPI v2.0** and you can start looking at the more specific tutorials or start updating your current implementation to v2.0. If you find any more issues with v2.0 you can of course also [post these as an issue](https://github.com/ParzivalExe/guiapi/issues) or you can simply give feedback over the [Plugin-Comments](https://dev.bukkit.org/projects/guiapi-by-birdcraft33). 
+
+**I HOPE YOU CAN REALIZE EVERYTHING YOU WANT TO WITH** [**GUIAPI v2.0**](https://dev.bukkit.org/projects/guiapi-by-birdcraft33) **🎉🎊**
