@@ -32,13 +32,15 @@ The Code-Overhaul has changed most of the critical systems behind the GuiAPI to 
 
 ## How to update Code
 
-This is such a new version of GuiAPI, that NO code from 1.x-Version has been used in v2.0 (already seen in the fact that it is now written in an entirely different programming-language). Therefore updating to v2.0 could seem impossible at first, needing completely new code. However this might not be the case as many variables and functions needed for final usage have been kept the same, though there are still mayor differences that everybody has to deal with BUT, even if you are not considering using any of the new features it is still adviced to use the new version since there are so many changes to the backend-code that could all have a positive impact on stability and eliminate many potential bugs in the older versions (or in other words: _since I wrote this API in 2017, I have learned a lot_ 😉)
+This is such a new version of GuiAPI, that NO code from 1.x-Version has been used in v2.0 (already seen in the fact that it is now written in an entirely different programming-language). Therefore updating to v2.0 could seem impossible at first, needing completely new code. However this might not be the case as many variables and functions needed for final usage have been kept the same, though there are still mayor differences that everybody has to deal with BUT, even if you are not considering using any of the new features it is still adviced to use the new version since there are so many changes to the backend-code that could all have a positive impact on stability and eliminate many potential bugs in the older versions (or in other words: _since I wrote this API in 2017, I have learned a lot_ :wink:)
 
 So, here are the most significant changes I could find that should be kept in mind when updating to 2.0:
 
 #### Package
 
 This is by far the biggest change since at first it would seem that every class you used is not findable anymore, but don't panic, most of the classes are still there, they are just based in another package now. Instead of the old `com.bluebird.api.gui` they are now located in `io.github.parzivalExe.guiApi`. Overall, this change in packages is mostly a rebranding and nothing more. Even the sub-packages after that are mostly the same.
+
+---
 
 #### Gui
 
@@ -47,3 +49,24 @@ In the Gui-Class there are several minor renaming's and one more prominent chang
 1. `int size` is now called `int forcedSize` and `boolean useSize` has been removed. As long as `forcedSize <= 0` _(for example -1)_ it will act like `useSize = false` _(which is also the default)_. The moment you set `forcedSize > 0` _(for example 9)_, it will act like `useSize = true`
 2. `getComponents()` is now changed to `getAllComponents()`
 3. While `Gui.closeGui(player)` still works, it is now also possible, to simply close a specific Gui-Instance by calling `gui.closeGui()` which is now the recommended function to use since you can be shure that you closed the correct Gui and not a different Gui the Player had already opened
+
+---
+
+#### Component
+
+1. It isn't possible anymore to use the variable `look` to get the ItemStack this Component will show when opened in a Gui. Instead you now need to call the function `getGuiItem()` which will then build you the right ItemStack
+2. The Component-ID `id` is now an `int id` and not `long id`
+3. To add a ClickAction you now have to call the method `addClickListener(ComponentClickListener) {…}` and not set the field `clickAction` because Components now support multiple ClickListeners at the same time. You might have also already noticed that the Interface for the ClickAction is now `ComponentClickListener` and not `Runnable` which is a custom Interface designed to be used for ClickActions
+4. FINALIZE_ACTION (not written yet)
+5. the `finalize() {…}`-Method is now called `finalizeComponent() {…}`
+6. `getGuiComponentMeta() {…}` is now called `getMeta() {…}` and `setGuiComponentMeta() {…}` is now called `setMeta() {…}`
+7. `abstract Component setGuiComponent() {…}` and abstract String `setGuiComponentType() {…}` are now not needed anymore for creating your own Components
+
+---
+
+#### ComponentMeta
+
+1. `String name` is now called `String title`
+2. void `addDescription(String) {...}` to add a line to the description is now called `addDescriptionLine(String) {...}`
+
+---
