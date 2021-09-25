@@ -10,9 +10,9 @@ In addition to this, the whole GuiAPI-Code has been **rewritten in Kotlin**, rem
 
 ## XML-Code
 
-You can now use only XML for defining a GUI and must then only use two functions to open it for the player: `Gui.createGuiFromProjectFile(…).openGui(player)` 
+You can now use only XML for defining a GUI and must then only use two functions to open it for the player: `Gui.createGuiFromProjectFile(…).openGui(player)`
 
-All the XML-Code for Guis is stored in files of the type `*.mgui` which stands for _MinecraftGui_. This file can be stored inside the project itself or outside in any other file. You can even change the FileType if you really want to. If you want to learn how to write Guis based on XML, [here](Guis from XML) is explained how to create a Gui and populate it with all available components only using XML. You can even transform your own components to support XML within a few minutes and without changing any significant code by following [this](Create XML-Supported Components) tutorial.
+All the XML-Code for Guis is stored in files of the type `*.mgui` which stands for _MinecraftGui_. This file can be stored inside the project itself or outside in any other file. You can even change the FileType if you really want to. If you want to learn how to write Guis based on XML, [here](Guis%20from%20XML) is explained how to create a Gui and populate it with all available components only using XML. You can even transform your own components to support XML within a few minutes and without changing any significant code by following [this](Create%20XML-Supported%20Components) tutorial.
 
 Once you have learned how to create Guis based on XML and have converted your own components to support XML you can enjoy many advantages:
 
@@ -32,4 +32,18 @@ The Code-Overhaul has changed most of the critical systems behind the GuiAPI to 
 
 ## How to update Code
 
-This is such a new version of GuiAPI, that NO code from 1.x-Version has been used in v2.0 (already seen in the fact that it is now written in an entirely different programming-language). Therefore updating to v2.0 could seem impossible at first, needing completely new code. However this might not be the case as many variables and functions needed for final usage have been kept the same, though there are still mayor differences that everybody has to deal with BUT, even if you are not considering using any of the new features it is still adviced to use the new version since there are so many changes...
+This is such a new version of GuiAPI, that NO code from 1.x-Version has been used in v2.0 (already seen in the fact that it is now written in an entirely different programming-language). Therefore updating to v2.0 could seem impossible at first, needing completely new code. However this might not be the case as many variables and functions needed for final usage have been kept the same, though there are still mayor differences that everybody has to deal with BUT, even if you are not considering using any of the new features it is still adviced to use the new version since there are so many changes to the backend-code that could all have a positive impact on stability and eliminate many potential bugs in the older versions (or in other words: _since I wrote this API in 2017, I have learned a lot_ 😉)
+
+So, here are the most significant changes I could find that should be kept in mind when updating to 2.0:
+
+#### Package
+
+This is by far the biggest change since at first it would seem that every class you used is not findable anymore, but don't panic, most of the classes are still there, they are just based in another package now. Instead of the old `com.bluebird.api.gui` they are now located in `io.github.parzivalExe.guiApi`. Overall, this change in packages is mostly a rebranding and nothing more. Even the sub-packages after that are mostly the same.
+
+#### Gui
+
+In the Gui-Class there are several minor renaming's and one more prominent change. Let's start with the renaming's:
+
+1. `int size` is now called `int forcedSize` and `boolean useSize` has been removed. As long as `forcedSize <= 0` _(for example -1)_ it will act like `useSize = false` _(which is also the default)_. The moment you set `forcedSize > 0` _(for example 9)_, it will act like `useSize = true`
+2. `getComponents()` is now changed to `getAllComponents()`
+3. While `Gui.closeGui(player)` still works, it is now also possible, to simply close a specific Gui-Instance by calling `gui.closeGui()` which is now the recommended function to use since you can be shure that you closed the correct Gui and not a different Gui the Player had already opened
