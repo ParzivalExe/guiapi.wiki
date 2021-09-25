@@ -4,7 +4,7 @@ Welcome to the guiapi wiki!
 
 ## Table of Contents
   0. [Home](Home)
-  1. [Foreword](1.-Foreword)
+  1. [Prolog](1.-Prolog)
   2. [First Gui](2.-First-Gui)
   3. [First Component](3.-First-Component)
   4. [All Components](4.-All-Components)
