@@ -70,3 +70,17 @@ In the Gui-Class there are several minor renaming's and one more prominent chang
 2. void `addDescription(String) {...}` to add a line to the description is now called `addDescriptionLine(String) {...}`
 
 ---
+
+#### OptionOpen
+
+1. `OptionOpen` is now called `OpenOption`
+2. `underInventory` is now called `UNDER_INVENTORY`
+3. `newInventory` is now called `NEW_INVENTORY`
+
+---
+
+#### Settings
+
+1. `SettingOption[] option` is now called `ArrayList<SettingOption> options` and an ArrayList and not an Array
+
+---
