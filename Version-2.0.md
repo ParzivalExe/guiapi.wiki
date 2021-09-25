@@ -84,3 +84,18 @@ In the Gui-Class there are several minor renaming's and one more prominent chang
 1. `SettingOption[] option` is now called `ArrayList<SettingOption> options` and an ArrayList and not an Array
 
 ---
+
+#### YesNoOption
+
+1. `yesNoOptionTitle` is now called `newInvTitle`
+2. `set/getYesOptionMeta` is now called `set/getYesMeta`
+3. `set/getNoOptionMeta` is now called `set/getNoMeta`
+4. `reloadYes/NoOption` is not needed anymore
+5. 
+
+---
+
+#### YesNoSetting(s)
+
+1. `option1String` and `option1Item` are now both combined in `yesSettingMeta` (like this: `new ComponentMeta(option1String, option1Item)`). To set `yesSettingMeta` call `setYesSettingMeta(ComponentMeta) {...}`
+2. `option2String` and `option2Item` are now both combined in `noSettingMeta` (like this: new `ComponentMeta(option2String, option2Item)`). To set `noSettingMeta` call `setNoSettingMeta(ComponentMeta) {...}`
