@@ -8,14 +8,14 @@
 
 ---
 
-#### [**1. First Gui**](First Gui)
+#### [**1. First Gui**](First-Gui)
 
-#### [**2. First Component**](First Component)
+#### [**2. First Component**](First-Component)
 
-#### [**3. Component Overview**](Component Overview)
+#### [**3. Component Overview**](Component-Overview)
 
 #### [**4. Events**](Events)
 
-#### [**5. Guis from XML**](Guis from XML)
+#### [**5. Guis from XML**](Guis-from-XML)
 
-#### [**6. Own Component**](Own Component)
+#### [**6. Own Component**](Own-Component)
