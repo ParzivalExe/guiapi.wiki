@@ -1,5 +1,3 @@
-# Version 2.0
-
 Version 2.0 of GuiAPI has a completely new way to create all your Guis: **Through XML!**
 
 This process makes creating a Gui even easier, testing them even more convenient and makes code way more readable because Logic and UI are now separated into different files.
@@ -108,8 +106,8 @@ In the Gui-Class there are several minor renaming's and one more prominent chang
 2. `YesOptionClickEvent` **->** `YesOptionClickedEvent`
 3. `YesNoSettingClickedEvent` & `YesSettingChooseEvent` & `NoSettingChooseEvent` **->** `YesNoSettingChosenEvent`
 
-And this concludes all the mayor outward-facing changes I could find. If you have more, I would be more than happy for you to [post it as an issue](https://github.com/ParzivalExe/guiapi/issues) so that I can add it to this list and potentially even help you solve the compatibility-issue if you can't find a solution by yourself 😉
+And this concludes all the mayor outward-facing changes I could find. If you have more, I would be more than happy for you to [post it as an issue](https://github.com/ParzivalExe/guiapi/issues) so that I can add it to this list and potentially even help you solve the compatibility-issue if you can't find a solution by yourself :wink:
 
-Now you know everything there is to know about **GuiAPI v2.0** and you can start looking at the more specific tutorials or start updating your current implementation to v2.0. If you find any more issues with v2.0 you can of course also [post these as an issue](https://github.com/ParzivalExe/guiapi/issues) or you can simply give feedback over the [Plugin-Comments](https://dev.bukkit.org/projects/guiapi-by-birdcraft33). 
+Now you know everything there is to know about **GuiAPI v2.0** and you can start looking at the more specific tutorials or start updating your current implementation to v2.0. If you find any more issues with v2.0 you can of course also [post these as an issue](https://github.com/ParzivalExe/guiapi/issues) or you can simply give feedback over the [Plugin-Comments](https://dev.bukkit.org/projects/guiapi-by-birdcraft33).
 
-**I HOPE YOU CAN REALIZE EVERYTHING YOU WANT TO WITH** [**GUIAPI v2.0**](https://dev.bukkit.org/projects/guiapi-by-birdcraft33) **🎉🎊**
+**I HOPE YOU CAN REALIZE EVERYTHING YOU WANT TO WITH** [**GUIAPI v2.0**](https://dev.bukkit.org/projects/guiapi-by-birdcraft33) **:tada::confetti_ball:**
