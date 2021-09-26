@@ -18,7 +18,7 @@ StaticComponent staticComponent = new StaticComponent(staticMeta);
 gui.addComponent(staticComponent);
 ```
 
-Of course, you can also set a specific place this StaticComponent should be placed at in the Gui by writing: `staticComponent.setPlace(4);` 
+Of course, you can also set a specific place this StaticComponent should be placed at in the Gui by writing: `staticComponent.setPlace(4);`
 
 That's basically all for the easy implementation of StaticComponent. Now we come to the implementation where we let StaticComponent basically function like a Button
 
@@ -26,7 +26,7 @@ That's basically all for the easy implementation of StaticComponent. Now we come
 
 Here we can use the exact same code as before, but at the point where we manipulate StaticComponent, we add a ClickListener by calling `staticComponent.addClickListener(clickListener);` The clickListener here could either be a specific instance/class like the class we are in right now (`staticComponent.addClickListener(this);`) when we `implement ComponentClickAction` in this class or we could simply implement all the logic directly by writing:
 
-```
+```plaintext
 staticComponent.addClickListener(new ComponentClickAction() {
     @Override
     public boolean onClick(Component component, Player player, Gui gui, InventoryAction action, ClickType clickType) {
@@ -35,3 +35,25 @@ staticComponent.addClickListener(new ComponentClickAction() {
     }
 });
 ```
+
+The complete explanation on how this works is in chapter [Events](Events).
+
+## Events
+
+`ComponentClickedEvent` = fired, when the StaticComponent (or any other Component) is clicked
+
+`StaticComponentClickedEvent` = fired, when the StaticComponent is clicked
+
+## XML-Attributes
+
+`title="{Component-Title}"` = sets the Title of this Component (example: `title="Hello World"`)
+
+`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look=3x322:1`)
+
+`description="[{line1}, {line2}...]"` = sets the description of this Component (example: `description="[This is a Description, with a \,]"`)
+
+`place="{PLACE}"` = sets the place this Component should be placed at in the Gui (example: `place="4"`)
+
+---
+
+Great, now you know how to implement a StaticComponent with a few lines. Next Component on the List is [FreeSpaceComponent](FreeSpaceComponent)
