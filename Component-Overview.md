@@ -60,7 +60,7 @@ Like the `YesNoSetting`, this is also a dumped-down version, this time of the `A
 
 Of course you can also choose between `NewInventory` and `UnderInventory` in this Component.
 
----
+# Even more Options...
 
 Now, this is already quite a collection of Components, but it doesn't end there. Of course whenever a new version of GuiAPI is released, there might be new Components waiting for you to use.
 
