@@ -14,10 +14,6 @@
 
 #### [**3. Component Overview**](Component-Overview)
 
-        [**3.1 StaticComponent**](StaticComponent)
-
-        [**3.2 FreeSpaceComponent**](FreeSpaceComponent)
-
 #### [**4. Events**](Events)
 
 #### [**5. Guis from XML**](Guis-from-XML)
