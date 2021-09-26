@@ -56,12 +56,14 @@ When the `Component`s are inserted in the line under this Component, all the oth
 
 ## [YesNoOption](YesNoOption)
 
-Like the `YesNoSetting`, this is also a dumped-down version, this time of the `AdditionalOptionsComponent`. Here, there are only two additional options so that you can for example use this as Yes and No or any other two options you might come up with because the `ComponentMeta` of these two options is changeable here too, as you might have guessed already. 
+Like the `YesNoSetting`, this is also a dumped-down version, this time of the `AdditionalOptionsComponent`. Here, there are only two additional options so that you can for example use this as Yes and No or any other two options you might come up with because the `ComponentMeta` of these two options is changeable here too, as you might have guessed already.
 
 Of course you can also choose between `NewInventory` and `UnderInventory` in this Component.
 
-Now, this is already quite a collection of Components, but it doesn't end there. Of course whenever a new version of GuiAPI is released, there might be new Components waiting for you to use. 
+---
+
+Now, this is already quite a collection of Components, but it doesn't end there. Of course whenever a new version of GuiAPI is released, there might be new Components waiting for you to use.
 
 If you need a specific function right now you can either use `StaticComponent` together with the `ClickAction` and create your own actions when a Component is clicked or even [create your own Components](Own-Component).
 
-Now, go on and read all about how to use these Components by simply clicking on their Headlines.
+**Now, go on and read all about how to use these Components by simply clicking on their Headlines.**
