@@ -6,7 +6,7 @@ As most components GetItemComponent also gives away it's function in it's name. 
 
 Like the TeleportComponent, the GetItemComponent is pretty simple to implement as a component itself as well, but you do need to understand how to use it's DataObject, in this case the `InvItemStack`. But first, the general code for this Component:
 
-```
+```plaintext
 ComponentMeta getItemMeta = new ComponentMeta("GetEquipment", new ItemStack(Material.STORAGE_MINECART));
 //manipulate getItemMeta here
 
@@ -25,7 +25,7 @@ GetItemComponent getItemComponent = new GetItemComponent(getItemMeta, items);
 gui.addComponent(getItemComponent);
 ```
 
-Now lets focus our attention on how to use the `InvItemStack`. As you can see there are different Constructors available. The easiest one would probably be a simple public `InvItemStack(ItemStack itemStack, int invPosition) {...}` but as all the more simple once are pretty self-explanatory once you understand the most complex one, I will only focus on it. 
+Now lets focus our attention on how to use the `InvItemStack`. As you can see there are different Constructors available. The easiest one would probably be a simple public `InvItemStack(ItemStack itemStack, int invPosition) {...}` but as all the more simple once are pretty self-explanatory once you understand the most complex one, I will only focus on it.
 
 So, let's take a closer look at `InvItemStack`. You can see, that the first argument let's you give the `material` (or `type`) of the Item. After that we have the `amount` of this Item, then the `durability` (the higher this number, the more damage this item has already gotten although every item has it's own maximum durability value) and then the `data` (for Items like colored Wool important). So far so similar to a normal `ItemStack` from Bukkit, but now we come to the special part: The `Position` inside our Inventory:
 
@@ -35,7 +35,7 @@ And finally there are the slots for Armor. Here we can simply use `InvItemStack.
 
 ---
 
-In addition we also have two fields inside the GetItemComponent itself we need to explain quickly. 
+In addition we also have two fields inside the GetItemComponent itself we need to explain quickly.
 
 First, there is the `boolean overrideInInv`, which determines weather an item can still be placed into it's intended position, even if there is already an item at that same position (in which case it would destroy this item and take it's place). The default for this field is `overrideInInv = true`, meaning, that items could be overwritten.
 
@@ -44,3 +44,25 @@ The second field is (like for many Components) `boolean closeGui`, which determi
 ---
 
 That was a longer explanation, hope it still was at least somewhat understandable. If you are still a bit confused, maybe it is a good idea to simply play around a bit with this component and look at the results.
+
+## Events
+
+`ComponentClickedEvent` = fired, when the GetItemComponent (or any other Component) is clicked
+
+`GetItemComponentClickedEvent` = fired, when the GetItemComponent is clicked
+
+## XML-Attributes
+
+`title="{Component-Title}"` = sets the Title of this Component (example: `title="Hello World"`)
+
+`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look=3x322:1`)
+
+`description="[{line1}, {line2}...]"` = sets the description of this Component (example: `description="[This is a Description, with a \,]"`)
+
+`place="{PLACE}"` = sets the place this Component should be placed at in the Gui (example: `place="4"`)
+
+`items="[{pos0=amount0xtype0:data0[durability0]}, {pos1=amount1xtype1:data1[durability1]}, ...]"` = again, a bit more complicated. First of all, because this is an ArrayList you ALWAYS have to use brackets (`"[...]"`) at the beginning and end of the attribute-value. The different items are divided through a comma (`, `). Now we come to the most difficult part: the InvItemStack itself. First you give the `Position` where this Item should be (for example `0` for first position in the lower inventory). The next value defines the amount. After that you give the `type` of the Item (for example `276` for a `DIAMOND_SWORD`). After that you can give the `data` which is important for item-variants, like a colored wool-block. The last value is in brackets and defines the `durability` which defines how much the item is damaged (the higher the more damage BUT every item has it's own max durability value). For the position you can also write `HELMET`, `CHESTPLATE`, `LEGGINGS` and `BOOTS` instead of the normal int or you can write `LOWx`, with x replaced by the position in the lower inventory (a value between `0` and `8`) or `UPx` with x replaced by the position in the upper inventory (a value between `9` and `35`). Lastly, like with a normal ItemStack in `.mgui XML` you can also leave out `amount`, `data` and/or `durability` together with their identifiers (amount = `x` | data = `:` | durability = `[...]`) if you want to use their default-values (amount = `1`, data = `0`, durability = `0`)
+
+---
+
+Great, now you know how to implement a StaticComponent with a few lines. Next Component on the List is [FreeSpaceComponent](FreeSpaceComponent)
