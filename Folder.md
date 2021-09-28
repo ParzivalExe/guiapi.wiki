@@ -6,7 +6,7 @@ A folder is a Component that, when clicked, closes the currently opened `Gui` an
 
 To create a Folder is a bit more complicated than other Components because you need to create the Gui that should be opened after the Folder is clicked before creating the Folder itself:
 
-```
+```plaintext
 //Create InnerGui
 Gui innerGui = new Gui("Treasure-Chest");
 
@@ -25,9 +25,9 @@ Folder folder = new Folder(folderMeta, innerGui);
 gui.addComponent(folder);
 ```
 
-As you can see, we first need to create the Gui that will later be _"inside"_ the `Folder`. From there it is actually not that complicated. 
+As you can see, we first need to create the Gui that will later be _"inside"_ the `Folder`. From there it is actually not that complicated.
 
-You can create as many Folders in one Gui as you want. You can also create as many Folders inside the Guis of Folders as you want, pretty much like dreams within a dream in Inception 😂
+You can create as many Folders in one Gui as you want. You can also create as many Folders inside the Guis of Folders as you want, pretty much like dreams within a dream in Inception :joy:
 
 ## Events
 
@@ -53,7 +53,7 @@ You can create as many Folders in one Gui as you want. You can also create as ma
 
 Inside the Tag `<Folder>{Content}</Folder>` the new Gui must be created. Don't forget, that you also have to either use the full `ClassName` of `Gui` (with package) or create an `Include`-Tag in the `Library`-Tag even though this wasn't necessary for the Folder. Example:
 
-```
+```plaintext
 <io.github.parzivalExe.guiApi.components.Folder title="Treasure-Chest" look="54">
     <io.github.parzivalExe.guiApi.Gui title="Treasure-Chest">
 
@@ -64,20 +64,20 @@ Inside the Tag `<Folder>{Content}</Folder>` the new Gui must be created. Don't f
 </io.github.parzivalExe.guiApi.components.Folder>
 ```
 
-But, of course there is a second option. You can also open an Gui which is defined in a completely different XML-File with the Class ExternalGui. This class excepts 3 attributes: 
+But, of course there is a second option. You can also open an Gui which is defined in a completely different XML-File with the Class ExternalGui. This class excepts 3 attributes:
 
 1. `path="{path}"` with which you define where the GuiFile is stored (for example `path="exampleGui/InnerGui"` for a file `InnerGui.mgui` inside the Folder exampleGui
 2. `fileType="{file_suffix}"` which describes the File-Ending this Gui-File uses (default is mgui) (for example `fileType="xml"` for a file which ends with `.xml`)
-3. `pathOrigin="PROJECT_ORIGIN | SERVER_ORIGIN | PC_ORIGIN"` which describes where the origins of your path lie. `ProjectOrigin` means, that they lie at the same point where your project itself lies (meaning inside your .jar-file), `ServerOrigin` at the point your Server the plugin is used from lies and `PcOrigin` the point your PCs Origin (in Java described by a `"/"`). 
+3. `pathOrigin="PROJECT_ORIGIN | SERVER_ORIGIN | PC_ORIGIN"` which describes where the origins of your path lie. `ProjectOrigin` means, that they lie at the same point where your project itself lies (meaning inside your .jar-file), `ServerOrigin` at the point your Server the plugin is used from lies and `PcOrigin` the point your PCs Origin (in Java described by a `"/"`).
 
-   So, if we wanted to open your TestGui as created in [Guis from XML](Guis-from-XML), we would have to create the following Code
+So, if we wanted to open your TestGui as created in [Guis from XML](Guis-from-XML), we would have to create the following Code
 
-   ```
-   <io.github.parzivalExe.guiApi.components.Folder title="Folder" look="54">
-       <io.github.parzivalExe.guiApi.ExternalGui path="InProjectGui" pathOrigin="PROJECT_ORIGIN"/>
-   </io.github.parzivalExe.guiApi.components.Folder>
-   ```
+```plaintext
+<io.github.parzivalExe.guiApi.components.Folder title="Folder" look="54">
+    <io.github.parzivalExe.guiApi.ExternalGui path="InProjectGui" pathOrigin="PROJECT_ORIGIN"/>
+</io.github.parzivalExe.guiApi.components.Folder>
+```
 
 ---
 
-Great, now you know how to implement a StaticComponent with a few lines. Next Component on the List is [FreeSpaceComponent](FreeSpaceComponent)
+Great, now you know how to implement a Folder with a few lines. Next Component on the List is [Settings](Settings)
