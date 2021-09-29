@@ -10,9 +10,9 @@ When the `Component`s are inserted in the line under this Component, all the oth
 
 Well, as already said in the Overview this might be the complicated Component in the GuiAPI right now, so ... here we go:
 
-To Implement a AdditionalOptionsComponent we need to write the following code:
+To Implement a `AdditionalOptionsComponent` we need to write the following code:
 
-```
+```plaintext
 //Create Options
 StaticComponent orange = new StaticComponent(new ComponentMeta("Orange", new ItemStack(Material.WOOL, 1, (short) 0, (byte) 1)));
 StaticComponent magenta = new StaticComponent(new ComponentMeta("Magenta", new ItemStack(Material.WOOL, 1, (short) 0, (byte) 2)));
@@ -35,11 +35,11 @@ AdditionalOptionsComponent optionsComponent = new AdditionalOptionsComponent(opt
 gui.addComponent(optionsComponent);
 ```
 
-Well, that wasn't that complicated. When you now open the Gui, you will see a White Wool-Block that reveals your colored wool neatly in order in the inventory-line right under the AdditionalOptionsComponent. After you clicked a second time onto your AdditionalOptionsComponent, the additionalOptions will disappear again. 
+Well, that wasn't that complicated. When you now open the `Gui`, you will see a White Wool-Block that reveals your colored wool neatly in order in the inventory-line right under the `AdditionalOptionsComponent`. After you clicked a second time onto your `AdditionalOptionsComponent`, the `additionalOptions` will disappear again.
 
-Now, we can make this a bit more complicated by defining the place of your additionalOptions-Components. If we set a place for one of them, this place will be relative to the position it is spawned in. So, we could center your additionalOptions by adding this after their creation:
+Now, we can make this a bit more complicated by defining the place of your `additionalOptions`-Components. If we set a place for one of them, this place will be relative to the position it is spawned in. So, we could center your `additionalOptions` by adding this after their creation:
 
-```
+```plaintext
 orange.setPlace(2);
 magenta.setPlace(3);
 lightBlue.setPlace(4);
@@ -47,8 +47,42 @@ yellow.setPlace(5);
 lime.setPlace(6);
 ```
 
-Just try it out to see, how this really affects the components. 
+Just try it out to see, how this really affects the components.
 
-Of course, these additionalComponents are not limited to just StaticComponents. You could also take any other Component including your own or even another AdditionalOptionsComponent and it would work just as well. _I simply used StaticComponents because they are the easiest to implement and therefore produce the least amount of unimportant code for this example._
+Of course, these `additionalComponents` are not limited to just `StaticComponents`. You could also take any other `Component` including your own or even another `AdditionalOptionsComponent` and it would work just as well. _I simply used_ `StaticComponents` _because they are the easiest to implement and therefore produce the least amount of unimportant code for this example._
 
 The main implementation I though of when creating this Component by the way was a shop in some Mini-Game where you first choose a category (swords for example) and then the sword-type you want to purchase.
+
+---
+
+There is also another option for these `additionalOptions` to be shown because you can change a field called `openOptions` by calling `setOpenOptions(OpenOption)`. Here you can change from `OpenOption.UNDER_INVENTORY` to `OpenOption.NEW_INVENTORY` which then opens all the `additionalOptions` inside a new `gui`/`inventory`. The main difference to underInventory is here, that you can't go back to the Gui as it was before.
+
+For this New Inventory you can then also set a title via `setNewInvTitle(String)`. If you don't set any title, the title of this new Inventory will be the same as your `AdditionalOptionsComponent`.
+
+## Events
+
+`ComponentClickedEvent` = fired, when the AdditionalOptionsComponent (or any other Component) is clicked
+
+`ExpandAdditionalOptionsEvent` = fired, when the AdditionalOptionsComponent is clicked and either expanded or decreased. 
+
+## XML-Attributes
+
+`title="{Component-Title}"` = sets the Title of this Component (example: `title="Hello World"`)
+
+`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look=3x322:1`)
+
+`description="[{line1}, {line2}...]"` = sets the description of this Component (example: `description="[This is a Description, with a \,]"`)
+
+`place="{PLACE}"` = sets the place this Component should be placed at in the Gui (example: `place="4"`)
+
+`openOption="newInventory | underInventory"` = sets how the additionalOptions are displayed, either under the component or in a new gui/inventory (example: `openOption="underInventory"`)
+
+`newInvTitle="{title}"` = sets the title of the new Inventory if openOptions is set to NewInventory (example: `newInvTitle="TestTitle"`)
+
+## XML-Content
+
+...
+
+---
+
+Great, now you know how to implement a StaticComponent with a few lines. Next Component on the List is [FreeSpaceComponent](/lhartmann/guiapi-v2.0/-/wikis/FreeSpaceComponent)
