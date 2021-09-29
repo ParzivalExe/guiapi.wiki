@@ -1,0 +1,54 @@
+### From [Overview](Component-Overview)
+
+This may be the most advanced Component implemented into GuiAPI right now but DON'T WORRY, it is still pretty simple to use.
+
+The `AdditionOptionsComponent` contains a List of `Component`s that will be displayed when you click this Component in one of two ways: Inside a new `Gui`/`Inventory` or directly under the `AdditionOptionsComponent` inside one or more new Lines that are created.
+
+When the `Component`s are inserted in the line under this Component, all the other `Component`s that might have been in this line before are pushed down one line. In this case you can then click the `AdditionalOptionsComponent` again and the additional `Component`s will be removed again and the `Gui` should return to it's original state.
+
+## Implementation
+
+Well, as already said in the Overview this might be the complicated Component in the GuiAPI right now, so ... here we go:
+
+To Implement a AdditionalOptionsComponent we need to write the following code:
+
+```
+//Create Options
+StaticComponent orange = new StaticComponent(new ComponentMeta("Orange", new ItemStack(Material.WOOL, 1, (short) 0, (byte) 1)));
+StaticComponent magenta = new StaticComponent(new ComponentMeta("Magenta", new ItemStack(Material.WOOL, 1, (short) 0, (byte) 2)));
+StaticComponent lightBlue = new StaticComponent(new ComponentMeta("Light Blue", new ItemStack(Material.WOOL, 1, (short) 0, (byte) 3)));
+StaticComponent yellow = new StaticComponent(new ComponentMeta("Yellow", new ItemStack(Material.WOOL, 1, (short) 0, (byte) 4)));
+StaticComponent lime= new StaticComponent(new ComponentMeta("Lime", new ItemStack(Material.WOOL, 1, (short) 0, (byte) 5)));
+//Create ArrayList of Components
+ArrayList<Component> additionalOptions = new ArrayList<Component>();
+additionalOptions.add(orange);
+additionalOptions.add(magenta);
+additionalOptions.add(lightBlue);
+additionalOptions.add(yellow);
+additionalOptions.add(lime);
+
+ComponentMeta optionsMeta = new ComponentMeta("additional Options", new ItemStack(Material.WOOL));
+//manipulate optionsMeta here
+AdditionalOptionsComponent optionsComponent = new AdditionalOptionsComponent(optionsMeta, additionalOptions);
+//manipulate optionsComponent here
+            
+gui.addComponent(optionsComponent);
+```
+
+Well, that wasn't that complicated. When you now open the Gui, you will see a White Wool-Block that reveals your colored wool neatly in order in the inventory-line right under the AdditionalOptionsComponent. After you clicked a second time onto your AdditionalOptionsComponent, the additionalOptions will disappear again. 
+
+Now, we can make this a bit more complicated by defining the place of your additionalOptions-Components. If we set a place for one of them, this place will be relative to the position it is spawned in. So, we could center your additionalOptions by adding this after their creation:
+
+```
+orange.setPlace(2);
+magenta.setPlace(3);
+lightBlue.setPlace(4);
+yellow.setPlace(5);
+lime.setPlace(6);
+```
+
+Just try it out to see, how this really affects the components. 
+
+Of course, these additionalComponents are not limited to just StaticComponents. You could also take any other Component including your own or even another AdditionalOptionsComponent and it would work just as well. _I simply used StaticComponents because they are the easiest to implement and therefore produce the least amount of unimportant code for this example._
+
+The main implementation I though of when creating this Component by the way was a shop in some Mini-Game where you first choose a category (swords for example) and then the sword-type you want to purchase.
