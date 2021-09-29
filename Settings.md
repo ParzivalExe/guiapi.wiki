@@ -10,7 +10,7 @@ Another way to use this Component is by getting the current `SettingOption` when
 
 `Settings` is the first Component in this Tutorial, that isn't set up like every other Component, by a `ComponentMeta`. Instead it has multiple `ComponentMeta`s packed inside the Object `SettingOption`. Here is the general creating of a `Settings`-Component
 
-```
+```plaintext
 //creating SettingOptions
 SettingOption beginner = new SettingOption("beginner", new ItemStack(Material.APPLE));
 SettingOption advanced = new SettingOption("advanced", new ItemStack(Material.GOLDEN_APPLE));
@@ -43,7 +43,7 @@ The good part, after you implemented the Settings-Component in this a bit more i
 
 ## XML-Content
 
-...
+Inside the Tag `<Settings>{Content}</Settings>` we must specify all the `SettingOption`s, that are needed for this specific `Settings`-Component. Don't forget, that you also have to either use the full `ClassName` of `SettingOption` or create an `Include`-Tag in the `Library`-Tag to include this Class as a Tag in your Gui-XML. Example:
 
 ---
 
