@@ -77,7 +77,7 @@ For this New Inventory you can then also set a title via `setNewInvTitle(String)
 
 `openOption="newInventory | underInventory"` = sets how the additionalOptions are displayed, either under the component or in a new gui/inventory (example: `openOption="underInventory"`)
 
-`newInvTitle="{title}"` = sets the title of the new Inventory if openOptions is set to NewInventory (example: `newInvTitle="TestTitle"`)
+`newInvTitle="{title}"` = sets the title of the new Inventory if openOption is set to NewInventory (example: `newInvTitle="TestTitle"`)
 
 ## XML-Content
 
