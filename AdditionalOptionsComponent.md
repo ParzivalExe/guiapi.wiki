@@ -55,7 +55,7 @@ The main implementation I though of when creating this Component by the way was 
 
 ---
 
-There is also another option for these `additionalOptions` to be shown because you can change a field called `openOptions` by calling `setOpenOptions(OpenOption)`. Here you can change from `OpenOption.UNDER_INVENTORY` to `OpenOption.NEW_INVENTORY` which then opens all the `additionalOptions` inside a new `gui`/`inventory`. The main difference to underInventory is here, that you can't go back to the Gui as it was before.
+There is also another option for these `additionalOptions` to be shown because you can change a field called `openOptions` by calling `setOpenOption(OpenOption)`. Here you can change from `OpenOption.UNDER_INVENTORY` to `OpenOption.NEW_INVENTORY` which then opens all the `additionalOptions` inside a new `gui`/`inventory`. The main difference to underInventory is here, that you can't go back to the Gui as it was before.
 
 For this New Inventory you can then also set a title via `setNewInvTitle(String)`. If you don't set any title, the title of this new Inventory will be the same as your `AdditionalOptionsComponent`.
 
