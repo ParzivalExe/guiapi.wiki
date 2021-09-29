@@ -27,7 +27,7 @@ additionalOptions.add(lightBlue);
 additionalOptions.add(yellow);
 additionalOptions.add(lime);
 
-ComponentMeta optionsMeta = new ComponentMeta("additional Options", new ItemStack(Material.WOOL));
+ComponentMeta optionsMeta = new ComponentMeta("Wool-Types", new ItemStack(Material.WOOL));
 //manipulate optionsMeta here
 AdditionalOptionsComponent optionsComponent = new AdditionalOptionsComponent(optionsMeta, additionalOptions);
 //manipulate optionsComponent here
@@ -63,7 +63,7 @@ For this New Inventory you can then also set a title via `setNewInvTitle(String)
 
 `ComponentClickedEvent` = fired, when the AdditionalOptionsComponent (or any other Component) is clicked
 
-`ExpandAdditionalOptionsEvent` = fired, when the AdditionalOptionsComponent is clicked and either expanded or decreased. 
+`ExpandAdditionalOptionsEvent` = fired, when the AdditionalOptionsComponent is clicked and either expanded or decreased.
 
 ## XML-Attributes
 
@@ -81,8 +81,18 @@ For this New Inventory you can then also set a title via `setNewInvTitle(String)
 
 ## XML-Content
 
-...
+Inside the Tag `<AdditionalOptionsComponent>{Content}</AdditionalOptionsComponent>` we must specify all the `Component`s that should be additionalComponents (all the components inside the ArrayList in the Java-Code). Here is the same component in the Implementation-Part of this Tutorial in XML:
+
+```
+<AdditionalOptionsComponent title="Wool-Types" look="35">
+    <StaticComponent title="Orange" look="35:1" place="2"/>
+    <StaticComponent title="Magenta" look="35:2" place="3"/>
+    <StaticComponent title="Light Blue" look="35:3" place="4"/>
+    <StaticComponent title="Yellow" look="35:4" place="5"/>
+    <StaticComponent title="Lime" look="35:5" place="6"/>
+</AdditionalOptionsComponent>
+```
 
 ---
 
-Great, now you know how to implement a StaticComponent with a few lines. Next Component on the List is [FreeSpaceComponent](/lhartmann/guiapi-v2.0/-/wikis/FreeSpaceComponent)
+Great, now you know how to implement a AdditionalOptionsComponent with a few lines. Next Component on the List is [YesNoOption](YesNoOption)
