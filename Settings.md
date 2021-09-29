@@ -45,6 +45,16 @@ The good part, after you implemented the Settings-Component in this a bit more i
 
 Inside the Tag `<Settings>{Content}</Settings>` we must specify all the `SettingOption`s, that are needed for this specific `Settings`-Component. Don't forget, that you also have to either use the full `ClassName` of `SettingOption` or create an `Include`-Tag in the `Library`-Tag to include this Class as a Tag in your Gui-XML. Example:
 
+```
+<io.github.parzivalExe.guiApi.components.Settings>
+    <io.github.parzivalExe.guiApi.components.SettingOption title="beginner" look="260"/>
+    <io.github.parzivalExe.guiApi.components.SettingOption title="Advanced" look="2x322"/>
+    <io.github.parzivalExe.guiApi.components.SettingOption title="PROFESSIONAL" look="3x322:1"/>
+</io.github.parzivalExe.guiApi.components.Settings>
+```
+
+_Of course, in XML too you would implement a_ `description` _for every_ `SettingOption`_-Tag just like you would for a normal component in XML but in order to keep this more compact, I didn't do that in this example._
+
 ---
 
-Great, now you know how to implement a StaticComponent with a few lines. Next Component on the List is [FreeSpaceComponent](FreeSpaceComponent)
+Great, now you know how to implement a Settings-Component with a few lines. Next Component on the List is the [YesNoSetting](YesNoSetting)
