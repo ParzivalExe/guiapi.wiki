@@ -1,0 +1,50 @@
+### From [Overview](Component-Overview)
+
+The `Settings`-Component is a bit more complicated. It has different `SettingOption`s. Every `SettingOption` has it's own `ComponentMeta`. If the `Settings`-Component is now clicked, it will cycle through this` SettingOption`-List. Every click therefore the `Look`, `Title` and `Description` of this Component will change.
+
+It also fires an Event every time the `SettingOption` changes giving your plugin an option to respond to this accordingly.
+
+Another way to use this Component is by getting the current `SettingOption` when the `Gui` is closed and make the necessary changes.
+
+## Implementation
+
+`Settings` is the first Component in this Tutorial, that isn't set up like every other Component, by a `ComponentMeta`. Instead it has multiple `ComponentMeta`s packed inside the Object `SettingOption`. Here is the general creating of a `Settings`-Component
+
+```
+//creating SettingOptions
+SettingOption beginner = new SettingOption("beginner", new ItemStack(Material.APPLE));
+SettingOption advanced = new SettingOption("advanced", new ItemStack(Material.GOLDEN_APPLE));
+SettingOption professional = new SettingOption("PROFESSIONAL", new ItemStack(Material.GOLDEN_APPLE, 1, (short) 0, (byte) 1));
+//creating SettingOptions-ArrayList
+ArrayList<SettingOption> settingOptions = new ArrayList<SettingOption>();
+settingOptions.add(beginner);
+settingOptions.add(advanced);
+settingOptions.add(professional);
+
+Settings settings = new Settings(settingOptions);
+//manipulate settings here
+
+gui.addComponent(settings);
+```
+
+As you can see, a `SettingOption` simply includes a normal `ComponentMeta` as is even more obvious because you can also choose a constructor that simply takes a `ComponentMeta` as it's only argument. _You can also define a description for every single_ `SettingOption`_, I just left that out of this tutorial, as descriptions take a lot more code and with them, the code seems much more complicated than it actually is._
+
+The good part, after you implemented the Settings-Component in this a bit more involved process, there is not much more to do about it. It simply works and has no special fields to take care of.
+
+## Events
+
+`ComponentClickedEvent` = fired, when _Settings_ (or any other _Component_) is clicked
+
+`SettingsClickedEvent` = fired, when _Settings_ is clicked, also giving the old and new _SettingOption_ of the _Settings_-Component
+
+## XML-Attributes
+
+`place="{PLACE}"` = sets the place this Component should be placed at in the Gui (example: `place="4"`)
+
+## XML-Content
+
+...
+
+---
+
+Great, now you know how to implement a StaticComponent with a few lines. Next Component on the List is [FreeSpaceComponent](FreeSpaceComponent)
