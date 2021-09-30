@@ -14,8 +14,10 @@
 
 #### [**3. Component Overview**](Component-Overview)
 
-#### [**4. Events**](Events)
+#### [**4. Advanced Gui**](Advanced-Gui)
 
-#### [**5. Guis from XML**](Guis-from-XML)
+#### [**5. Events**](Events)
 
-#### [**6. Own Component**](Own-Component)
+#### [**6. Guis from XML**](Guis-from-XML)
+
+#### [**7. Own Component**](Own-Component)
