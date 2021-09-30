@@ -17,7 +17,7 @@ gui.openGui(player);
 
 Now, let's see what we can all manipulate when it comes to Guis.
 
-First you can determine weather the Gui should automatically fill empty places (where there are no Components) with a FillItem (normally glass-panes). You can set this by calling `gui.setFillEmptyPlaces(Boolean)`. As a default, this will fill these empty places with Gray-Glass-Panes but you can also customize the FillItem by calling `gui.setFillItem(ItemStack)`.
+First you can determine weather the Gui should automatically fill empty places (where there are no Components) with a FillItem (normally glass-panes). You can set this by calling `gui.setFillEmptyPlaces(Boolean)`. As a default, this will fill these empty places with Gray-Glass-Panes but you can also customize the FillItem by calling `gui.setFillItem(ItemStack)`. Fill-Items are by the way implemented so that you can't take other Items and put them into a Gui and while this shouldn't interfere with the functionality of Guis, it is not the intended use of Guis (unless you want a specific location in which to put a Item. Then you should use `FreeSpaceComponent` with `setForceFill(true);`).
 
 Next, you can force the Gui to remain at a specific size. You would do this, if you want the Gui to be bigger than the Components actually need it to be because by default `forcedSize = Gui.NO_FORCE_SIZE` but by calling `gui.setForceSize(Integer)`, you can change that.
 
@@ -43,7 +43,7 @@ To add a Component you can not only use `gui.addComponent(Component)` but also `
 
 ## XML-Content
 
-Inside the `<Gui></Gui>`-Tag there should obviously be all the Components that this Gui contains 😉
+Inside the `<Gui></Gui>`-Tag there should obviously be all the Components that this Gui contains :wink:
 
 ---
 
