@@ -4,10 +4,10 @@ Welcome to the guiapi wiki!
 
 ## Table of Contents
 
-1. [Prolog](Prolog)
-2. [First Gui](First-Gui)
-3. [First Component](First-Component)
-4. [All Components](Component-Overview) 
+0. [Prolog](Prolog)
+1. [First Gui](First-Gui)
+2. [First Component](First-Component)
+3. [All Components](Component-Overview) 
     1. [StaticComponent](StaticComponent)
     2. [FreeSpaceComponent](FreeSpaceComponent)
     3. [EventComponent](EventComponent)
@@ -19,9 +19,10 @@ Welcome to the guiapi wiki!
     9. [YesNoSetting](YesNoSetting)
    10. [AdditionalOptionsComponent](AdditionalOptionsComponent)
    11. [YesNoOption](YesNoOption)
+4. [Advanced Gui](Advanced-Gui)
 5. [Events](Events)
-6. [Guis from XML](Guis from XML)
-7. [Own Component](Own Component)
+6. [Guis from XML](Guis-from-XML)
+7. [Own Component](Own-Component)
 
 ---
 
