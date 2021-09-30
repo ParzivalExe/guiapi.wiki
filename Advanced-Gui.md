@@ -1,4 +1,4 @@
-Now, you already created our first Gui and this process actually doesn't change in this chapter. What this Chapter is all about is bring your understanding about Guis onto the same level as your Understanding of Components. So, I will cover all the different Settings you have available to customize your Guis. Let's go!
+Now, you already created our [first Gui](First-Gui) and this process actually doesn't change in this chapter. What this Chapter is all about is bring your understanding about Guis onto the same level as your Understanding of Components. So, I will cover all the different Settings you have available to customize your Guis. Let's go!
 
 ## Implementation
 
@@ -36,3 +36,15 @@ To add a Component you can not only use `gui.addComponent(Component)` but also `
 `title="{title}"` = sets the Title of the Gui (example: `title="Test-Gui"`)
 
 `fillEmptyPlaces="true | false"` = sets weather empty-places should be filled by the FillItem or not (example: `fillEmptyPlaces="true"`)
+
+`fillItem="{FillItem}"` = sets the FillItem used when `fillEmptyPlaces == true` (example: `fillItem="160:7"`)
+
+`forcedSize="{Size}"` = sets which size the Gui should be. If you want it to automatically resize according to the amount of Components it currently has, then don't use this attribute at all (example: `forcedSize="9"`)
+
+## XML-Content
+
+Inside the `<Gui></Gui>`-Tag there should obviously be all the Components that this Gui contains 😉
+
+---
+
+Now you are pretty good equipped to create amazing Guis with great Components. If you still want to learn more, you could now take a look at how to create [Guis from XML](Guis-from-XML) or how to create your [own Components](Own-Component)
