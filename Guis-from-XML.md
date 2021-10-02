@@ -51,9 +51,20 @@ Now we can create the Root-Element, which must in the case of Guis always be a G
 
 As you can see, we used the attribute title and set the value to XML Gui which should give your Gui the title XML Gui.
 
-After this we could already create this Gui in game, but I will first teach you how to populate this Gui with Components so that the first Gui we create already has some functionality to it. 
+After this we could already create this Gui in game, but I will first teach you how to populate this Gui with Components so that the first Gui we create already has some functionality to it.
 
 Inside the Gui-Element we must now create a Library-Element which we then can populate with Include-Elements. Every Include-Element has a synonym-attribute and a path-attribute. With Include-Elements we can link to a class by using it's packages + classname much like an import in Java. We can then give this Class a synonym which we then can use throughout your Gui-XML Code. So, let's include MessageComponent into your XML-Gui:
+
+```plaintext
+<?xml version="1.0" encoding="UTF-8"?>
+<Gui title="XML Gui">
+    <Library>
+        <Include synonym="MessageComponent" path="io.github.parzivalExe.guiApi.components.MessageComponent"/>
+    </Library>
+</Gui>
+```
+
+Well, now that we have Included MessageComponent we can simply use the synonym as the ElementName if we want to create this Component, which we will do straight away. For this you simply need to add the MessageComponent-Element as Content for Gui as well:
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -61,5 +72,7 @@ Inside the Gui-Element we must now create a Library-Element which we then can po
     <Library>
         <Include synonym="MessageComponent" path="io.github.parzivalExe.guiApi.components.MessageComponent"/>
     </Library>
+
+    <MessageComponent title="HELLO WORLD!" look="166" message="Hello World!"/>
 </Gui>
 ```
