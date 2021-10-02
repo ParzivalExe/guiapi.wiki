@@ -42,9 +42,24 @@ As already talked about in XML-Basics, we first need the Prolog in the first lin
 
 Now we can create the Root-Element, which must in the case of Guis always be a Gui. So, simply write
 
-```
+```plaintext
 <?xml version="1.0" encoding="UTF-8"?>
 <Gui title="XML Gui">
 
+</Gui>
+```
+
+As you can see, we used the attribute title and set the value to XML Gui which should give your Gui the title XML Gui.
+
+After this we could already create this Gui in game, but I will first teach you how to populate this Gui with Components so that the first Gui we create already has some functionality to it. 
+
+Inside the Gui-Element we must now create a Library-Element which we then can populate with Include-Elements. Every Include-Element has a synonym-attribute and a path-attribute. With Include-Elements we can link to a class by using it's packages + classname much like an import in Java. We can then give this Class a synonym which we then can use throughout your Gui-XML Code. So, let's include MessageComponent into your XML-Gui:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Gui title="XML Gui">
+    <Library>
+        <Include synonym="MessageComponent" path="io.github.parzivalExe.guiApi.components.MessageComponent"/>
+    </Library>
 </Gui>
 ```
