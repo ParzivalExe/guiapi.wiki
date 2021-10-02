@@ -14,22 +14,37 @@ If you don't need Content for an Element we could also write an Empty-Element wi
 
 Attributes can further define an Element and therefore give it additional values to work with. The syntax of an Attribute looks like this: `attrName="attrValue"`. As you can see, here too the value can only be given as Text/String. You can add an Attribute to an Element by writing it into the Start-Tag like this:
 
-```
+```plaintext
 <ElementName attr0="attr0Value" attr1="attr1Value"...></ElementName
 ```
 
 or of course
 
-```
+```plaintext
 <ElementName attr0="attr0Value" attr1="attr1Value"/>
 ```
 
-## Prolog
+### Prolog
 
 Every XML-Document must start with the Prolog which holds important information like the version and character-encoding the program using this XML-Document must know about. This sounds rather complicated but in general, it is actually pretty easy as most of the time (like with GuiAPI) you will simply use the following Prolog as most programs can understand this type of XML-Document:
 
-```
+```plaintext
 <?xml version="1.0" encoding="UTF-8"?>
 ```
 
-...
+## .mgui-Syntax
+
+As you might have already read at some points in this Wiki, the general FileType for the XML-Files used to create Guis is called mgui (short for MinecraftGui) and therefore your Files should also end with .mgui just like TextFiles should always end with .txt.
+
+So, first you have to create a new File called TestGui.mgui (or some other name). Now we can edit this file and create your very own Gui.
+
+As already talked about in XML-Basics, we first need the Prolog in the first line of this file. For this simply write `<?xml version="1.0" encoding="UTF-8"?>`.
+
+Now we can create the Root-Element, which must in the case of Guis always be a Gui. So, simply write
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Gui title="XML Gui">
+
+</Gui>
+```
