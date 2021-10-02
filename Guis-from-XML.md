@@ -66,7 +66,7 @@ Inside the Gui-Element we must now create a Library-Element which we then can po
 
 Well, now that we have Included MessageComponent we can simply use the synonym as the ElementName if we want to create this Component, which we will do straight away. For this you simply need to add the MessageComponent-Element as Content for Gui as well:
 
-```
+```plaintext
 <?xml version="1.0" encoding="UTF-8"?>
 <Gui title="XML Gui">
     <Library>
@@ -76,3 +76,30 @@ Well, now that we have Included MessageComponent we can simply use the synonym a
     <MessageComponent title="HELLO WORLD!" look="166" message="Hello World!"/>
 </Gui>
 ```
+
+As you might already realise, different Components can have different attributes. That's why there is a XML-Attribute Part in every single deep Component-Overview. Some Components even need other Elements as Content which (when necessary) is also explained in these deep Component-Overviews under the title XML-Content.
+
+Now, let's look at how we can create a Gui-Instance out of these files to then open for the player.
+
+## Instance-Creation
+
+To create a Gui-Instance form a \*.mgui-File we need to use the static function inside Gui called createGui(...).
+
+To create a Gui you need to know two things about your GuiFile: 
+
+1. The Path
+2. The PathOrigin
+
+Let's start with the Path. The Path is simply all the Folders and at the end the FileName (without .mgui, your FileType) as a String. So, if we for example would have your File on your Desktop, we would write: "/Users/\[USER\]/Desktop/TestGui".
+
+The PathOrigin now tells the GuiAPI from where the Path described here begins. There are three options:
+
+1. PC_ORIGIN
+2. SERVER_ORIGIN
+3. PROJECT_ORIGIN
+
+What we wrote there was a Path based on PC_ORIGIN as this path starts from the point where the file-system of the PC this plugin is used on starts.
+
+SERVER_ORIGIN on the other hand starts at the same point where the server the plugin is running on is located. So, if we take the path "plugins/GuiAPI/Guis/TestGui" we would open a File called TestGui.mgui inside the folders GuiAPI/Guis in your plugin-folder.
+
+With PROJECT_ORIGIN the path starts where your project/plugin lies at the moment, meaning, that the path written is the path inside your .jar-file. If you don't know how your .jar-file looks inside, use a zip-tool like 7zip and open the .jar-file of your plugin with this tool, but as an example: If you put your TestGui.mgui-File at the same position as the plugin.yml
