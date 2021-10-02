@@ -105,3 +105,23 @@ SERVER_ORIGIN on the other hand starts at the same point where the server the pl
 With PROJECT_ORIGIN the path starts where your project/plugin lies at the moment, meaning, that the path written is the path inside your .jar-file. If you don't know how your .jar-file looks inside, use a zip-tool like 7zip and open the .jar-file of your plugin with this tool, but as an example: If you put your TestGui.mgui-File at the same position as the plugin.yml, you would simply have to use "TestGui" as your path if you use PROJECT_ORIGIN.
 
 Additionally to these two attributes you need for createGui(...) you can also change the file-suffix by defining the fileType (default is here "mgui"). **Important**: You should not write the dot in front of the FileType you specify here.
+
+## Example
+
+As an example lets create the Gui from [First Gui](First-Gui) together with the Component from [First Component](First-Component) completely through XML.
+
+To start, we create a file called FirstXmlGui.mgui at the same location inside your plugin/project as your plugin.yml.
+
+Into this file we then write:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Gui title="first Gui">
+    <Library>
+        <Include synonym="MessageComponent" path="io.github.parzivalExe.guiApi.components.MessageComponent"/>
+    </Library>
+
+    <MessageComponent title="HELLO WORLD!" look="166" message="Hello World!"/>
+
+</Gui>
+```
