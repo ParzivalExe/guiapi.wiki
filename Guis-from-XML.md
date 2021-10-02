@@ -85,7 +85,7 @@ Now, let's look at how we can create a Gui-Instance out of these files to then o
 
 To create a Gui-Instance form a \*.mgui-File we need to use the static function inside Gui called createGui(...).
 
-To create a Gui you need to know two things about your GuiFile: 
+To create a Gui you need to know two things about your GuiFile:
 
 1. The Path
 2. The PathOrigin
@@ -102,4 +102,6 @@ What we wrote there was a Path based on PC_ORIGIN as this path starts from the p
 
 SERVER_ORIGIN on the other hand starts at the same point where the server the plugin is running on is located. So, if we take the path "plugins/GuiAPI/Guis/TestGui" we would open a File called TestGui.mgui inside the folders GuiAPI/Guis in your plugin-folder.
 
-With PROJECT_ORIGIN the path starts where your project/plugin lies at the moment, meaning, that the path written is the path inside your .jar-file. If you don't know how your .jar-file looks inside, use a zip-tool like 7zip and open the .jar-file of your plugin with this tool, but as an example: If you put your TestGui.mgui-File at the same position as the plugin.yml
+With PROJECT_ORIGIN the path starts where your project/plugin lies at the moment, meaning, that the path written is the path inside your .jar-file. If you don't know how your .jar-file looks inside, use a zip-tool like 7zip and open the .jar-file of your plugin with this tool, but as an example: If you put your TestGui.mgui-File at the same position as the plugin.yml, you would simply have to use "TestGui" as your path if you use PROJECT_ORIGIN.
+
+Additionally to these two attributes you need for createGui(...) you can also change the file-suffix by defining the fileType (default is here "mgui"). **Important**: You should not write the dot in front of the FileType you specify here.
