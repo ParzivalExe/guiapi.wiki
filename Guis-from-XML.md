@@ -128,7 +128,15 @@ Into this file we then write:
 
 Now we need to create another command (I will not cover this here) and then simply write the following logic into this Command:
 
-```
+```plaintext
 Gui xmlGui = Gui.createGui("FirstXmlGui", PathOrigin.PROJECT_ORIGIN);
 xmlGui.openGui((Player) sender);
 ```
+
+And that's it. Simple and easy, am I right 😅👍
+
+## Testing Guis
+
+There is one more topic we can talk over when it comes to Guis based on XML because for the Layout itself it is even easier to test them than programmed Guis. As long as the file is outside your project, you can simply change the content of the file and then safe it. The next time the file will be loaded it will already be updated because for now these files are loaded at runtime. This means that you don't have to build the project or even reload the server.
+
+If you don't have a location outside your project to test your XML-Guis, no problem. GuiAPI has already build-in a location for you. Simply create the Folder `GuiAPI` inside your plugins-folder and inside this folder the folder `Guis`. Now you can put the .mgui-Files you want to test into this folder and by executing the Command /guixml \[FileName\] open it. **Important**: The File-Name must be without the FileType (.mgui)
