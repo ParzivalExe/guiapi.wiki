@@ -114,7 +114,7 @@ To start, we create a file called FirstXmlGui.mgui at the same location inside y
 
 Into this file we then write:
 
-```
+```plaintext
 <?xml version="1.0" encoding="UTF-8"?>
 <Gui title="first Gui">
     <Library>
@@ -124,4 +124,11 @@ Into this file we then write:
     <MessageComponent title="HELLO WORLD!" look="166" message="Hello World!"/>
 
 </Gui>
+```
+
+Now we need to create another command (I will not cover this here) and then simply write the following logic into this Command:
+
+```
+Gui xmlGui = Gui.createGui("FirstXmlGui", PathOrigin.PROJECT_ORIGIN);
+xmlGui.openGui((Player) sender);
 ```
