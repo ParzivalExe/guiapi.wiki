@@ -26,6 +26,7 @@ Now, we must implement the one abstract function given in Component: `componentC
 @Override
 public void componentClicked(HumanEntity whoClicked, Gui gui, InventoryAction action, int slot, ClickType clickType) {
     //Content
+    gui.closeGui();
 }
 ```
 
@@ -76,9 +77,9 @@ public ExecuteCommandComponent(ComponentMeta meta) {
 }
 ```
 
-Great, we have now finished creating a component. You can test this component by adding it to the Gui like any other Component that comes default with GuiAPI. 
+Great, we have now finished creating a component. You can test this component by adding it to the Gui like any other Component that comes default with GuiAPI.
 
-```
+```plaintext
 ComponentMeta commandMeta = new ComponentMeta("GameMode 1", new ItemStack(Material.COMMAND));
 ExecuteCommandComponent commandComponent = new ExecuteCommandComponent(commandMeta, "gamemode 1");
 gui.addComponent(commandComponent);
@@ -138,3 +139,15 @@ The Annotation XMLAttribute does pretty much what it's name suggests. It makes a
 5. **forceEndType (Class<?>):** specifies the EndType. This is normally simply the type of the given field and I doubt you will ever need to change this so for the most part you can ignore this variable.
 
 Well, after looking at all these variables, I would suggest, that command is needed for this Component to work and should therefore be changed to necessary, so we must change `@XMLAttribute` to `@XMLAttribute(necessary = true)`.
+
+So, the implementation of your Component would right now look something like this:
+
+```
+<ExecuteCommandComponent title="GameMode 1" look="137" command="gamemode 1"/>
+```
+
+Now, let's start changing this up a bit more to bring more functions and more complexity to this Component so that I can show of some more options for XML as well.
+
+---
+
+Let's start by removing the arguments from the command and giving them their own ArrayList<String>. 
