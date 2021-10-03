@@ -142,7 +142,7 @@ Well, after looking at all these variables, I would suggest, that command is nee
 
 So, the implementation of your Component would right now look something like this:
 
-```
+```plaintext
 <ExecuteCommandComponent title="GameMode 1" look="137" command="gamemode 1"/>
 ```
 
@@ -150,4 +150,110 @@ Now, let's start changing this up a bit more to bring more functions and more co
 
 ---
 
-Let's start by removing the arguments from the command and giving them their own ArrayList<String>. 
+Let's start by making `command` its own object. Here is the object we are going to start with:
+
+```
+public class Command {
+    
+    private String command;
+    private ArrayList<String> arguments;
+
+    public Command(String command, ArrayList<String> arguments) {
+        this.command = command;
+        this.arguments = arguments;
+    } 
+    public Command(String command) {
+        this(command, new ArrayList<String>());
+    }
+
+    public String buildCommand() {
+        StringBuilder command = new StringBuilder(getCommand());
+
+        for(String argument : arguments) {
+            command.append(" ").append(argument);
+        }
+        return command.toString();
+    }
+
+    //region Setter
+
+    public void setCommand(String command) {
+        this.command = command;
+    }
+
+    public void setArguments(ArrayList<String> arguments) {
+        this.arguments = arguments;
+    }
+
+    public void addArgument(String argument) {
+        arguments.add(argument);
+    }
+    public void addArgument(String argument, int index) {
+        arguments.add(index, argument);
+    }
+
+    //endregion
+
+    //region Getter
+
+    public String getCommand() {
+        return command;
+    }
+
+    public ArrayList<String> getArguments() {
+        return arguments;
+    }
+
+    public String getArgumentAtIndex(int index) {
+        return arguments.get(index);
+    }
+
+    //endregion
+
+}
+```
+
+Now we also need to update the `Command`-Field
+
+```
+@XMLAttribute(necessary = true)
+private String command;
+```
+
+... to ...
+
+```
+@XMLConstructor(constructorAttributes = {
+    @XMLAttribute(necessary = true, attrName = "command"),
+    @XMLAttribute(attrName = "arguments")
+})
+private Command command;
+```
+
+As you see, we can also create Objects through their Constructor. What is important to realise here is, that we always need to specify the attributeName for every single attribute needed for this Constructor because in Java Reflections you simply can't get the name of a constructor-attribute. 
+
+It is also important that every possible combination of these XMLAttributes needs to have a matching constructor. That's why I made command necessary, because now we have two possible combinations:
+
+```
+<ExecuteCommandComponent title="GameMode 1" look="137" command="gamemode"/>
+```
+
+and
+
+```
+<ExecuteCommandComponent title="GameMode 1" look="137" command="gamemode" arguments="[1]"/>
+```
+
+and both of them have a matching constructor with
+
+```
+new Command(String = command);
+```
+
+and
+
+```
+new Command(String = command, ArrayList<String> = arguments);
+```
+
+...
