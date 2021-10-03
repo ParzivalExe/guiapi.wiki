@@ -10,11 +10,11 @@ public class ExecuteCommandComponent extends Component {
 }
 ```
 
-As you might already guess from the Class-Name, we want to create a Component, that will perform a specific Command for a Player when he clicks the Component. 
+As you might already guess from the Class-Name, we want to create a Component, that will perform a specific Command for a Player when he clicks the Component.
 
 Next we must create the Constructor for your new Component and also implement the parent constructor with a super-call.
 
-```
+```plaintext
 public ExecuteCommandComponent(ComponentMeta meta) {
     super(meta);
 }
@@ -22,7 +22,7 @@ public ExecuteCommandComponent(ComponentMeta meta) {
 
 Now, we must implement the one abstract function given in Component: `componentClicked(...)`
 
-```
+```plaintext
 @Override
 public void componentClicked(HumanEntity whoClicked, Gui gui, InventoryAction action, int slot, ClickType clickType) {
     //Content
@@ -31,7 +31,7 @@ public void componentClicked(HumanEntity whoClicked, Gui gui, InventoryAction ac
 
 As you might have already guessed, this function is always called, when the Component is clicked, so this is the function where most of the logic must be implemented. So let's start with exactly that.
 
-```
+```plaintext
 if(whoClicked instanceof Player) {
 
     if(command != null) {
@@ -47,13 +47,13 @@ if(whoClicked instanceof Player) {
 
 Now, as you might already have noticed, command is not yet implemented. Therefore we also have to create a new field `command`
 
-```
+```plaintext
 private String command;
 ```
 
 and add the getter and setter for this field
 
-```
+```plaintext
 public void setCommand(String command) {
     this.command = command;
 }
@@ -65,7 +65,7 @@ public String getCommand() {
 
 It might also be a good idea to overhaul your constructor and create a completely new one so that we can create this component and give the command for it directly when we create it
 
-```
+```plaintext
 public ExecuteCommandComponent(ComponentMeta meta, String command) {
     super(meta);
     this.command = command;
@@ -76,9 +76,17 @@ public ExecuteCommandComponent(ComponentMeta meta) {
 }
 ```
 
-Great, we have now finished creating a component. You can test this component by adding it to the Gui like any other Component that comes default with GuiAPI. The whole class should now look like this:
+Great, we have now finished creating a component. You can test this component by adding it to the Gui like any other Component that comes default with GuiAPI. 
 
 ```
+ComponentMeta commandMeta = new ComponentMeta("GameMode 1", new ItemStack(Material.COMMAND));
+ExecuteCommandComponent commandComponent = new ExecuteCommandComponent(commandMeta, "gamemode 1");
+gui.addComponent(commandComponent);
+```
+
+The whole class should now look like this:
+
+```plaintext
 public class ExecuteCommandComponent extends Component{
     
     private String command;
@@ -116,3 +124,17 @@ public class ExecuteCommandComponent extends Component{
     }
 }
 ```
+
+## XML-Ready
+
+Now, we just need to get this Component XML-Ready. As this is a very simple Component with only one string-field, this is very easy to implement. All you got to do is write `@XMLAttribute` above `private String command`.
+
+The Annotation XMLAttribute does pretty much what it's name suggests. It makes any field into an attribute for XML-Code. This annotation does however also have some variables we can change to customise this attribute further.
+
+1. **necessary (boolean):** With this you can specify whether this attribute is necessary for this Component to work. If this value is true and an ExecuteCommandComponent-Element in XML doesn't have this attribute implemented the component will throw an Exception and not be created.
+2. **attrName (String):** specifies the name of this attribute. If this isn't set at all, the name will be the exact same as the field itself.
+3. **defaultValue (String):** specifies the default-value used if this attribute is not implemented as a String (because in xml values are always text/string before converted). This will be used when the attribute is not implemented. If you don't set the defaultValue and the attribute is not implemented, it will simply ignore this field completely.
+4. **converter (Class<? extends Converter>):** specifies a Converter. This converter is needed for any field that isn't a primitive-type (int, String, float, double, short, long, byte, char, boolean). While primitives are converted from the string given in XML automatically, any other object can't be created from this String. I will show more of a bit further into this chapter.
+5. **forceEndType (Class<?>):** specifies the EndType. This is normally simply the type of the given field and I doubt you will ever need to change this so for the most part you can ignore this variable.
+
+Well, after looking at all these variables, I would suggest, that command is needed for this Component to work and should therefore be changed to necessary, so we must change `@XMLAttribute` to `@XMLAttribute(necessary = true)`.
