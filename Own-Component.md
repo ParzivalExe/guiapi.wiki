@@ -132,15 +132,19 @@ public class ExecuteCommandComponent extends Component{
 
 ## XML-Ready
 
-Now, we just need to get this Component XML-Ready. As this is a very simple Component with only one string-field, this is very easy to implement. 
+Now, we just need to get this Component XML-Ready. As this is a very simple Component with only one string-field, this is very easy to implement.
+
+### Constructor
 
 First you need to implement a public constructor without any arguments because this is needed to create this Component through XML. So, we add the following constructor:
 
-```
+```plaintext
 public ExecuteCommandComponent() {
     this(new ComponentMeta("", new ItemStack(Material.WOOL)));
 }
 ```
+
+### XML-Attribute
 
 Now, all you got to do is write `@XMLAttribute` above `private String command`.
 
@@ -162,7 +166,7 @@ So, the implementation of your Component would right now look something like thi
 
 Now, let's start changing this up a bit more to bring more functions and more complexity to this Component so that I can show of some more options for XML as well.
 
----
+### XML-Constructor
 
 Let's start by making `command` its own object. Here is the object we are going to start with:
 
@@ -273,3 +277,131 @@ new Command(String = command, ArrayList<String> = arguments);
 Would we make arguments necessary as well, we only needed the Constructor with two arguments while making command not necessary we needed a third Constructor without any arguments.
 
 In addition to that, you can also see, that for this the ForceEndType is needed, since the Constructor is picked from these Types **but importantly,** you can also see that for ArrayLists, Lists or Arrays you need to specify the inner type.
+
+---
+
+Now, there are only two things to cover: `Converter` and `XMLContent`-Annotations. For this however, I have no idea, how to do it with our `ExecuteCommandComponent`, so I will use examples from existing code inside the GuiAPI itself to explain these parameters so that you still know how to use them the moment you need them.
+
+### XML-Content
+
+`XMLContent` is a annotation that is also used for fields, just like `XMLAttribute` and `XMLConstructor` but, as the name already suggests, this time to mark that the value associated with this field should be found as `Content` of the `Element` representing this `Component`. As an example I will first use the `Folder`-Component delivered by GuiAPI and it's `newOpenGui`-Field.
+
+```
+@XMLContent(necessary = true)
+private Gui newOpenGui;
+```
+
+As you can see, for this Annotation there is only one value: `necessary`. That's because the Content of this Element is created the same way as these Components, meaning you could create your very own Class. 
+
+Actually, contrary to my statement, I will show you a quick example how to use this with ExecuteCommandComponent as demonstration. We could change ExecuteCommandComponent from `XMLConstructor` to `XMLContent` IF we changed Command itself accordingly so that it could be created in XML. This would look something like this:
+
+```
+public class Command {
+
+    @XMLAttribute(necessary = true)
+    private String command;
+    @XMLAttribute
+    private ArrayList<String> arguments;
+
+    public Command(String command, ArrayList<String> arguments) {
+        this.command = command;
+        this.arguments = arguments;
+    }
+    public Command(String command) {
+        this(command, new ArrayList<String>());
+    }
+    public Command() {
+        this(null);
+    }
+    ...
+}
+```
+
+As you can see, we have to add the `XMLAttribute`-Annotation and add a Constructor without any attributes.
+
+Now we only need to change the `ExecuteCommandComponent` accordingly:
+
+```
+public class ExecuteCommandComponent extends Component{
+
+    @XMLContent(necessary = true)
+    private ArrayList<Command> commands = new ArrayList<>();
+
+    public ExecuteCommandComponent(ComponentMeta meta, ArrayList<Command> commands) {
+        super(meta);
+        this.commands = commands;
+    }
+    public ExecuteCommandComponent(ComponentMeta meta, Command command) {
+        super(meta);
+        if(command != null) {
+            this.commands.add(command);
+        }
+    }
+    public ExecuteCommandComponent(ComponentMeta meta) {
+        this(meta, (Command) null);
+    }
+    public ExecuteCommandComponent() {
+        this(new ComponentMeta("", new ItemStack(Material.WOOL)));
+    }
+
+    @Override
+    public void componentClicked(HumanEntity whoClicked, Gui gui, InventoryAction action, int slot, ClickType clickType) {
+        if(whoClicked instanceof Player) {
+
+            if(commands != null || commands.size() > 0) {
+                for(Command command : commands) {
+                    ((Player) whoClicked).performCommand(command.buildCommand());
+                }
+            }else{
+                whoClicked.sendMessage("This component has no Commands implemented right now");
+            }
+
+        }else{
+            whoClicked.sendMessage("Normally, only players can click Components");
+        }
+        gui.closeGui();
+    }
+
+    public void addCommand(Command command) {
+        this.commands.add(command);
+    }
+    public void addCommands(Collection<Command> commands) {
+        this.commands.addAll(commands);
+    }
+
+    public void setCommands(ArrayList<Command> commands) {
+        this.commands = commands;
+    }
+
+    public void clearCommands() {
+        commands.clear();
+    }
+
+    public ArrayList<Command> getCommands() {
+        return commands;
+    }
+}
+```
+
+As you can see, I have taken this implementation to change up this component a bit as it is now able to perform several Commands after one another.
+
+For Implementation in Gui we must first Include the Command-Class and can then create the Component just like this:
+
+```
+<ExecuteCommandComponent title="Debug Setup" look="3x137" description="[Performs:, /gamemode 1, /time set 0, /weather clear]">
+    <Command command="gamemode" arguments="[1]"/>
+    <Command command="time" arguments="[set, 0]"/>
+    <Command command="weather" arguments="[clear]"/>
+</ExecuteCommandComponent>
+```
+
+You can also leave out all the `Command`-Elements and try it again and it should (because at least one `Command`-Element as `Content` is `necessary`) fail.
+
+### Converter
+
+Lastly we come to the Converter. Here I will demonstrate the ItemStackConverter I already use for all the time an ItemStack is needed (like `look` for `ComponentMeta`).
+
+```
+```
+
+...
