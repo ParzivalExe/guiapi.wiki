@@ -286,16 +286,16 @@ Now, there are only two things to cover: `Converter` and `XMLContent`-Annotation
 
 `XMLContent` is a annotation that is also used for fields, just like `XMLAttribute` and `XMLConstructor` but, as the name already suggests, this time to mark that the value associated with this field should be found as `Content` of the `Element` representing this `Component`. As an example I will first use the `Folder`-Component delivered by GuiAPI and it's `newOpenGui`-Field.
 
-```
+```plaintext
 @XMLContent(necessary = true)
 private Gui newOpenGui;
 ```
 
-As you can see, for this Annotation there is only one value: `necessary`. That's because the Content of this Element is created the same way as these Components, meaning you could create your very own Class. 
+As you can see, for this Annotation there is only one value: `necessary`. That's because the Content of this Element is created the same way as these Components, meaning you could create your very own Class.
 
 Actually, contrary to my statement, I will show you a quick example how to use this with ExecuteCommandComponent as demonstration. We could change ExecuteCommandComponent from `XMLConstructor` to `XMLContent` IF we changed Command itself accordingly so that it could be created in XML. This would look something like this:
 
-```
+```plaintext
 public class Command {
 
     @XMLAttribute(necessary = true)
@@ -321,7 +321,7 @@ As you can see, we have to add the `XMLAttribute`-Annotation and add a Construct
 
 Now we only need to change the `ExecuteCommandComponent` accordingly:
 
-```
+```plaintext
 public class ExecuteCommandComponent extends Component{
 
     @XMLContent(necessary = true)
@@ -387,7 +387,7 @@ As you can see, I have taken this implementation to change up this component a b
 
 For Implementation in Gui we must first Include the Command-Class and can then create the Component just like this:
 
-```
+```plaintext
 <ExecuteCommandComponent title="Debug Setup" look="3x137" description="[Performs:, /gamemode 1, /time set 0, /weather clear]">
     <Command command="gamemode" arguments="[1]"/>
     <Command command="time" arguments="[set, 0]"/>
@@ -399,9 +399,37 @@ You can also leave out all the `Command`-Elements and try it again and it should
 
 ### Converter
 
-Lastly we come to the Converter. Here I will demonstrate the ItemStackConverter I already use for all the time an ItemStack is needed (like `look` for `ComponentMeta`).
+Lastly we come to the Converter. As an easy easy example, I will use the `OpenOptionConverter` which is used for `AdditionalOptionsComponent`.
+
+```plaintext
+public class OpenOptionConverter implements Converter {
+
+    @Override
+    public Object attributeStringToValue(String attrString, Object defaultValue) {
+        if(attrString.equalsIgnoreCase("newInventory"))
+            return OpenOption.NEW_INVENTORY;
+        else if(attrString.equalsIgnoreCase("underInventory"))
+            return OpenOption.UNDER_INVENTORY;
+        else
+            return defaultValue;
+    }
+
+}
+```
+
+As you can see, creating your own Converter is easy, as is using it. All you need to do is give his class as the variable converter of XMLAttribute:
 
 ```
+@XMLAttribute(converter = OpenOptionConverter.class)
+public OpenOption openOption = OpenOption.UNDER_INVENTORY;
 ```
 
-...
+And that's it. Now a String like `openOption="NewInventory"` will be changed to `OpenOption.NEW_INVENTORY`.
+
+## Ending
+
+Now, that's it. **YOU HAVE SURVIVED 🎊🎉**
+
+No really, if you really got to this point, that's one hell of an achievement. I know this API doesn't belong to the easiest to learn, but once you mastered it, you will never want to go without it, just like I never develop a Plugin without using it nowadays, which was kind of the idea in the beginning in general, because just making a UI was simply to complicated for me.
+
+Well, you can now proceed to [End & Help](End-&-Help) if you want to. If not, that is fully understandable 😅
