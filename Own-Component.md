@@ -100,6 +100,10 @@ public class ExecuteCommandComponent extends Component{
     public ExecuteCommandComponent(ComponentMeta meta) {
         this(meta, null);
     }
+
+    public ExecuteCommandComponent() {
+        this(new ComponentMeta("", new ItemStack(Material.WOOL)));
+    }
     
     @Override
     public void componentClicked(HumanEntity whoClicked, Gui gui, InventoryAction action, int slot, ClickType clickType) {
@@ -128,7 +132,17 @@ public class ExecuteCommandComponent extends Component{
 
 ## XML-Ready
 
-Now, we just need to get this Component XML-Ready. As this is a very simple Component with only one string-field, this is very easy to implement. All you got to do is write `@XMLAttribute` above `private String command`.
+Now, we just need to get this Component XML-Ready. As this is a very simple Component with only one string-field, this is very easy to implement. 
+
+First you need to implement a public constructor without any arguments because this is needed to create this Component through XML. So, we add the following constructor:
+
+```
+public ExecuteCommandComponent() {
+    this(new ComponentMeta("", new ItemStack(Material.WOOL)));
+}
+```
+
+Now, all you got to do is write `@XMLAttribute` above `private String command`.
 
 The Annotation XMLAttribute does pretty much what it's name suggests. It makes any field into an attribute for XML-Code. This annotation does however also have some variables we can change to customise this attribute further.
 
@@ -258,4 +272,4 @@ new Command(String = command, ArrayList<String> = arguments);
 
 Would we make arguments necessary as well, we only needed the Constructor with two arguments while making command not necessary we needed a third Constructor without any arguments.
 
-In addition to that, you can also see, that for this the ForceEndType is needed, since the Constructor is picked from these Types but you can also see that for ArrayLists, Lists or Arrays you need to specify the inner type.
+In addition to that, you can also see, that for this the ForceEndType is needed, since the Constructor is picked from these Types **but importantly,** you can also see that for ArrayLists, Lists or Arrays you need to specify the inner type.
