@@ -152,7 +152,7 @@ Now, let's start changing this up a bit more to bring more functions and more co
 
 Let's start by making `command` its own object. Here is the object we are going to start with:
 
-```
+```plaintext
 public class Command {
     
     private String command;
@@ -215,45 +215,47 @@ public class Command {
 
 Now we also need to update the `Command`-Field
 
-```
+```plaintext
 @XMLAttribute(necessary = true)
 private String command;
 ```
 
 ... to ...
 
-```
+```plaintext
 @XMLConstructor(constructorAttributes = {
-    @XMLAttribute(necessary = true, attrName = "command"),
-    @XMLAttribute(attrName = "arguments")
+    @XMLAttribute(necessary = true, attrName = "command", forceEndType = String.class),
+    @XMLAttribute(attrName = "arguments", forceEndType = String.class)
 })
 private Command command;
 ```
 
-As you see, we can also create Objects through their Constructor. What is important to realise here is, that we always need to specify the attributeName for every single attribute needed for this Constructor because in Java Reflections you simply can't get the name of a constructor-attribute. 
+As you see, we can also create Objects through their Constructor. What is important to realise here is, that we always need to specify the attributeName for every single attribute needed for this Constructor because in Java Reflections you simply can't get the name of a constructor-attribute.
 
 It is also important that every possible combination of these XMLAttributes needs to have a matching constructor. That's why I made command necessary, because now we have two possible combinations:
 
-```
+```plaintext
 <ExecuteCommandComponent title="GameMode 1" look="137" command="gamemode"/>
 ```
 
 and
 
-```
+```plaintext
 <ExecuteCommandComponent title="GameMode 1" look="137" command="gamemode" arguments="[1]"/>
 ```
 
 and both of them have a matching constructor with
 
-```
+```plaintext
 new Command(String = command);
 ```
 
 and
 
-```
+```plaintext
 new Command(String = command, ArrayList<String> = arguments);
 ```
 
-...
+Would we make arguments necessary as well, we only needed the Constructor with two arguments while making command not necessary we needed a third Constructor without any arguments.
+
+In addition to that, you can also see, that for this the ForceEndType is needed, since the Constructor is picked from these Types but you can also see that for ArrayLists, Lists or Arrays you need to specify the inner type.
