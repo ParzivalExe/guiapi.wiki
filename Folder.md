@@ -43,7 +43,7 @@ You can create as many Folders in one Gui as you want. You can also create as ma
 
 `title="{Component-Title}"` = sets the Title of this Component (example: `title="Hello World"`)
 
-`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look=3x322:1`)
+`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look="3x322:1"` or `look="3xGOLDEN_APPLE"`)
 
 `description="[{line1}, {line2}...]"` = sets the description of this Component (example: `description="[This is a Description, with a \,]"`)
 
