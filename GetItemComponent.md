@@ -31,7 +31,7 @@ So, let's take a closer look at `InvItemStack`. You can see, that the first argu
 
 Here, generally, you have to give an int for the `Position` inside a players inventory. `0` for example would land in the low-inventory (the one you see all the time) in the first position. Once we go though all 9 of these position we start at the top of the upper inventory (the one you have to press E to see). To make it a bit easier to read you can also simply use the value `InvItemStack.POSITION_UP_OFFSET` plus the position starting in the left top where you want the item to be. In your example the `InvItemStack.POSITION_UP_OFFSET + 13` would translate to a final int-value of `22`.
 
-You could however also simply use `InvItemStack.NO_POSITION` which then would give the Item into the lowest Inventory-Slot available, even taken into account that it could Stack the Items on already existing Stacks. 
+You could however also simply use `InvItemStack.NO_POSITION` which then would give the Item into the lowest Inventory-Slot available, even taken into account that it could Stack the Items on already existing Stacks.
 
 And finally there are the slots for Armor. Here we can simply use `InvItemStack.POSITION_BOOTS | POSITION_LEGGINGS ...` as you can see demonstrated in your example.
 
@@ -57,7 +57,7 @@ That was a longer explanation, hope it still was at least somewhat understandabl
 
 `title="{Component-Title}"` = sets the Title of this Component (example: `title="Hello World"`)
 
-`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look=3x322:1`)
+`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look="3x322:1"` or `look="3xGOLDEN_APPLE"`)
 
 `description="[{line1}, {line2}...]"` = sets the description of this Component (example: `description="[This is a Description, with a \,]"`)
 
