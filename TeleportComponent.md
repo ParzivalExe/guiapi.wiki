@@ -37,13 +37,13 @@ The constructor used has the following syntax: `TeleportLocation(World world, do
 
 `title="{Component-Title}"` = sets the Title of this Component (example: `title="Hello World"`)
 
-`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look=3x322:1`)
+`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look="3x322:1"` or `look="3xGOLDEN_APPLE"`)
 
 `description="[{line1}, {line2}...]"` = sets the description of this Component (example: `description="[This is a Description, with a \,]"`)
 
 `place="{PLACE}"` = sets the place this Component should be placed at in the Gui (example: `place="4"`)
 
-`location="{world_name}|*=(*){x}:(*){y}:(*){z}[:(*){yaw}:(*){pitch}]"` = this one is pretty complicated. Generally, a position of x=1, y=2, z=-3, yaw=1.8, pitch=4.6 in world="world" would look like this: `location="world=1:2:-3:1.8:4.6"`. Seems much simpler, right. If we want to signal, that some position should now be relative to the player (which was already described in Implementation, we would write an **\*** as a prefix to that location. So let's say we want to reproduce the same position as in Implementation where the player is simply teleported 10 blocks upwards (y-axis): `location="*=*0:*10:*0:*0:*0"`. We can also get rid of the 0 as it will have an offset of 0 automatically when no value is given: `location=*=*:*10:*:*:*` and lastly we could even get rid of the yaw and pitch as long as these should be relative to the player without offset (like they are right now): `location="*=*:*10:*"`. Much easier, right. By the way, 10 blocks down (y-axis) would be: `location="*=*:*-10:*"` just to reinforce how this system works 😉
+`location="{world_name}|*=(*){x}:(*){y}:(*){z}[:(*){yaw}:(*){pitch}]"` = this one is pretty complicated. Generally, a position of x=1, y=2, z=-3, yaw=1.8, pitch=4.6 in world="world" would look like this: `location="world=1:2:-3:1.8:4.6"`. Seems much simpler, right. If we want to signal, that some position should now be relative to the player (which was already described in Implementation, we would write an **\*** as a prefix to that location. So let's say we want to reproduce the same position as in Implementation where the player is simply teleported 10 blocks upwards (y-axis): `location="*=*0:*10:*0:*0:*0"`. We can also get rid of the 0 as it will have an offset of 0 automatically when no value is given: `location=*=*:*10:*:*:*` and lastly we could even get rid of the yaw and pitch as long as these should be relative to the player without offset (like they are right now): `location="*=*:*10:*"`. Much easier, right. By the way, 10 blocks down (y-axis) would be: `location="*=*:*-10:*"` just to reinforce how this system works :wink:
 
 ---
 
