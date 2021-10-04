@@ -6,7 +6,7 @@ An EventComponent is basically the equivalent to a Button in any normal Gui you 
 
 EventComponents belong to the easier components to implement as well, since there isn't much except the looks you can change about them. Most of the customization of EventComponents is done through the called event `EventComponentClickedEvent`, as you might already have guessed. So, here it the code for general implementation:
 
-```
+```plaintext
 ComponentMeta eventComponentMeta = new ComponentMeta("EventButton", new ItemStack(Material.COMMAND_BLOCK));
 //manipulate eventComponentMeta here
 EventComponent eventComponent = new EventComponent(eventComponentMeta);
@@ -28,7 +28,7 @@ And that's it. Everything else is handled through the `EventComponentClickedEven
 
 `title="{Component-Title}"` = sets the Title of this Component (example: `title="Hello World"`)
 
-`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look=3x322:1`)
+`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look="3x322:1"` or `look="3xGOLDEN_APPLE"`)
 
 `description="[{line1}, {line2}...]"` = sets the description of this Component (example: `description="[This is a Description, with a \,]"`)
 
