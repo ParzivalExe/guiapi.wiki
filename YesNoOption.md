@@ -6,9 +6,9 @@ Of course you can also choose between `NewInventory` and `UnderInventory` in thi
 
 ## Implementation
 
-The YesNoOption-Component is again much more traditional. It is pretty much a focused version of the [AdditionalOptionsComponent](AdditionalOptionsComponent) which only allows for two `additionalOptions`. Because of this, this Component is mainly used for Yes/No Questions, for example if you really want to delete something. 
+The YesNoOption-Component is again much more traditional. It is pretty much a focused version of the [AdditionalOptionsComponent](AdditionalOptionsComponent) which only allows for two `additionalOptions`. Because of this, this Component is mainly used for Yes/No Questions, for example if you really want to delete something.
 
-```
+```plaintext
 ComponentMeta yesNoMeta = new ComponentMeta("Options", new ItemStack(Material.TORCH));
 //manipulate yesNoMeta here
 YesNoOption yesNoOption = new YesNoOption(yesNoMeta);
@@ -19,7 +19,7 @@ gui.addComponent(yesNoOption);
 
 As you can see, this is more like the early Components in this Tutorial, but there are some additional options, that make this a bit more complex than it seems right now.
 
-First of all, you can set the `ComponentMeta` for the Yes-Option by calling `setYesMeta(ComponentMeta)` and for the No-Option by calling `setNoMeta(ComponentMeta)`. 
+First of all, you can set the `ComponentMeta` for the Yes-Option by calling `setYesMeta(ComponentMeta)` and for the No-Option by calling `setNoMeta(ComponentMeta)`.
 
 You cal also (like with [AdditionalOptionsComponent](AdditionalOptionsComponent)) change how these Options are opened, either `OpenOption.UNDER_INVENTORY` or `OpenOption.NEW_INVENTORY` by calling `setOpenOption(OpenOption)`. If you do open it in a new gui/inventory you can then also set the `Title` of this inventory by calling `setNewInvTitle(String)`. If this is not set, it will automatically use the `Title` of the `YesNoOption`-Component.
 
@@ -37,7 +37,7 @@ You cal also (like with [AdditionalOptionsComponent](AdditionalOptionsComponent)
 
 `title="{Component-Title}"` = sets the Title of this Component (example: `title="Hello World"`)
 
-`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look=3x322:1`)
+`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look="3x322:1"` or `look="3xGOLDEN_APPLE"`)
 
 `description="[{line1}, {line2}...]"` = sets the description of this Component (example: `description="[This is a Description, with a \,]"`)
 
@@ -59,4 +59,4 @@ You cal also (like with [AdditionalOptionsComponent](AdditionalOptionsComponent)
 
 **RESPECT**, you have finished all Tutorials about Components. Now you are fully equipped to create complex Guis. If you want a deeper look into all the Options the Gui itself offers look [here](Advanced-Gui), or go [here](Own-Component) if you need a totally different Component and want to create your own.
 
-If you asked yourself what this XML-Stuff meant, than you should look [here](Guis from XML) for the introduction into creation of Guis through XML.
+If you asked yourself what this XML-Stuff meant, than you should look [here](Guis%20from%20XML) for the introduction into creation of Guis through XML.
