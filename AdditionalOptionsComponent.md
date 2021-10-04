@@ -69,7 +69,7 @@ For this New Inventory you can then also set a title via `setNewInvTitle(String)
 
 `title="{Component-Title}"` = sets the Title of this Component (example: `title="Hello World"`)
 
-`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look=3x322:1`)
+`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look="3x322:1"` or `look="3xGOLDEN_APPLE"`)
 
 `description="[{line1}, {line2}...]"` = sets the description of this Component (example: `description="[This is a Description, with a \,]"`)
 
@@ -83,7 +83,7 @@ For this New Inventory you can then also set a title via `setNewInvTitle(String)
 
 Inside the Tag `<AdditionalOptionsComponent>{Content}</AdditionalOptionsComponent>` we must specify all the `Component`s that should be additionalComponents (all the components inside the ArrayList in the Java-Code). Here is the same component in the Implementation-Part of this Tutorial in XML:
 
-```
+```plaintext
 <AdditionalOptionsComponent title="Wool-Types" look="35">
     <StaticComponent title="Orange" look="35:1" place="2"/>
     <StaticComponent title="Magenta" look="35:2" place="3"/>
