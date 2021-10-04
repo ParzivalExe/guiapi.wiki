@@ -79,6 +79,13 @@ Well, now that we have Included `MessageComponent` we can simply use the `synony
 
 As you might already realised, different `Components` can have different `attributes`. That's why there is a XML-Attribute Part in every single deep Component-Overview. Some Components even need other Elements as Content which (when necessary) is also explained in these deep Component-Overviews under the title XML-Content.
 
+Some of the attributes are however the same for almost every Component as they are defined in the Component-Class itself: 
+
+1. `title="{String}"`: sets the Title of the Component, just like the first argument when creating a `ComponentMeta` does. This is pretty simple to implement as you just need to write your Title as the value
+2. `look="{AMOUNT}xID:{DATA}{[DURABILITY]}"`: As you might already realise from the Overview, this is a bit more Complicated. Here you set the look (meaning the Item that represents this Component). All the Values surrounded by `{...}` are optional and can therefore not be written if you don't need to change them. `AMOUNT` gives the amount of Items stacked, `ID` the Item-Id or the Material-Name (for `Material.STONE` that would be either `1` or `STONE`), although for 1.13 or higher, you need to write the Material-Name as IDs are no longer supported by Bukkit. `DATA` is there to signal variants (for example different Colours of Wool) although again since 1.13 it is no longer supported by Bukkit and is now part of the Material-Name. `DURABILITY` is the amount of durability already lost on the Component. As an example, 3x Orange-Wool would be `look="3x35:1"` or `look="3xWOOL:1"` or since 1.13 `look="3xORANGE_WOOL"` while 1x White-Wool could simply be `look="35"` or `look="WOOL"` and since 1.13 `look="WHITE_WOOL"`
+3. `description="[{line1}, {line2}...]"`: As you can see, description is an ArrayList and needs therefore always be surrounded by `[...]`, even if only one line exists. Lines (different values in the ArrayList) are marked by a `,`. If you want to write a comma in your string, you need to use a `\` before the `,` (`\,` = `,`)
+4. `place="{PLACE}"`: This is simply an Integer representing the place this component is placed at inside the Gui, starting from the top-left.
+
 Now, let's look at how we can create a Gui-Instance out of these files to then open for the player.
 
 ## Instance-Creation
