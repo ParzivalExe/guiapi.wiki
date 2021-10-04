@@ -6,7 +6,7 @@ The MessageComponent simply shows the `message` it holds to the player who click
 
 The MessageComponent should already be quite familiar to you as you have probably already used it if you followed the Tutorial in the chapter [First Component](First-Component). As always the basic construct on how to create the component is basically the same:
 
-```
+```plaintext
 ComponentMeta messageMeta = new ComponentMeta("HELLO WORLD", new ItemStack(Material.BARRIER);
 //manipulate messageMeta here
 MessageComponent messageComponent = new MessageComponent(messageMeta, "Hello World! ;)");
@@ -14,7 +14,7 @@ MessageComponent messageComponent = new MessageComponent(messageMeta, "Hello Wor
 gui.addComponent(messageComponent);
 ```
 
-The fields you can change for this components are for one, of course, the message itself with `messageComponent.setMessage("Hello World");`, but in the example above, we did this already with a special constructor that also took the message as it's second argument. The second field we can manipulate is the `colorCodeChar` which is normally set to `colorCodeChar = '&'`. What the `colorCodeChar` does is actually pretty simple. All messages send by the MessageComponent can contain ChatColorCodes and the ColorCodeChar defines now, which prefix these ColorCodes should use to be recognized as such. For example, when you `setColorCodeChar('!')` you have to write `messageComponent.setMessage("!4Red");` to get a red message to appear. 
+The fields you can change for this components are for one, of course, the message itself with `messageComponent.setMessage("Hello World");`, but in the example above, we did this already with a special constructor that also took the message as it's second argument. The second field we can manipulate is the `colorCodeChar` which is normally set to `colorCodeChar = '&'`. What the `colorCodeChar` does is actually pretty simple. All messages send by the MessageComponent can contain ChatColorCodes and the ColorCodeChar defines now, which prefix these ColorCodes should use to be recognized as such. For example, when you `setColorCodeChar('!')` you have to write `messageComponent.setMessage("!4Red");` to get a red message to appear.
 
 ## Events
 
@@ -26,7 +26,7 @@ The fields you can change for this components are for one, of course, the messag
 
 `title="{Component-Title}"` = sets the Title of this Component (example: `title="Hello World"`)
 
-`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look=3x322:1`)
+`look="{AMOUNT}xID:{DATA}{[DURABILITY]}"` = sets the Look of this Component (example: `look="3x322:1"` or `look="3xGOLDEN_APPLE"`)
 
 `description="[{line1}, {line2}...]"` = sets the description of this Component (example: `description="[This is a Description, with a \,]"`)
 
