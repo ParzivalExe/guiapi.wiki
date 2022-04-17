@@ -51,7 +51,7 @@ You can create as many Folders in one Gui as you want. You can also create as ma
 
 ## XML-Content
 
-Inside the Tag `<Folder>{Content}</Folder>` the new Gui must be created. Don't forget, that you also have to either use the full `ClassName` of `Gui` (with package) or create an `Include`-Tag in the `Library`-Tag even though this wasn't necessary for the Folder. Example:
+Inside the Tag `<Folder>{Content}</Folder>` the new Gui must be created. Don't forget, that you also have to either use the full `ClassName` of `Gui` (with package) or create an `Include`-Tag in the `Library`-Tag even though this wasn't necessary for the outer Gui. Example:
 
 ```plaintext
 <io.github.parzivalExe.guiApi.components.Folder title="Treasure-Chest" look="54">
