@@ -10,9 +10,9 @@ For example, there could be one Component called `TeleportComponent`, that telep
 
 ### Component Meta
 
-To create a component you need a ComponentMeta. A ComponentMeta is for a component like an ItemMeta for an item. The ComponentMeta has most of the cosmetic information about a Component saved while the is concerned with the functionality and other variables like the place in which it should be placed inside a Gui. 
+To create a component you need a ComponentMeta. A ComponentMeta is for a component like an ItemMeta for an item. The ComponentMeta has most of the cosmetic information about a Component saved while the component is concerned with the functionality and other variables like the place in which it should be placed inside a Gui. 
 
-First create a ComponentMeta with this code: `ComponentMeta componentMeta = new ComponentMeta("HELLO WORLD!", new ItemStack(Material.BARRIER));`. The first argument of the constructor of the `ComponentMeta` needs a `String`. This String is the `title` of the Component. The second argument of the constructor of `ComponentMeta` needs an `ItemMeta`. The Component will look like this `ItemStack`.
+First create a ComponentMeta with this code: `ComponentMeta componentMeta = new ComponentMeta("HELLO WORLD!", new ItemStack(Material.BARRIER));`. The first argument of the constructor of the `ComponentMeta` needs a `String`. This String is the `title` of the Component. The second argument of the constructor of `ComponentMeta` needs an `ItemStack`. The Component will look like this `ItemStack`.
 
 ---
 
