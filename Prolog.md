@@ -4,7 +4,7 @@
 
 Welcome to the GuiAPI from Parzival _(formerly Birdcraft33)_ . This api helps you to create Guis ranging from simple Guis with one component over Guis with more components to total Gui networks where several Guis are nested together. 
 
-With the Release of v2.0 this is now even possible with XML-Files. For more on v2.0 look [here](Version 2.0).
+With the Release of v2.0 this is now even possible with XML-Files. For more on v2.0 look [here](Version-2.0).
 
 ### What awaits you?
 
