@@ -93,6 +93,9 @@ Inside the Tag `<AdditionalOptionsComponent>{Content}</AdditionalOptionsComponen
 </AdditionalOptionsComponent>
 ```
 
----
 
+## Resources
+**Component-Code:** [io.github.parzivalExe.guiApi.components.AdditionalOptionsComponent](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/AdditionalOptionsComponent.kt)
+
+---
 Great, now you know how to implement a AdditionalOptionsComponent with a few lines. Next Component on the List is [YesNoOption](YesNoOption)
