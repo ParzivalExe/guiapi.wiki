@@ -147,3 +147,11 @@ And that's it. Simple and easy, am I right :sweat_smile::thumbsup:
 There is one more topic we can talk over when it comes to Guis based on XML because for the Layout itself it is even easier to test them than programmed Guis. As long as the file is outside your project, you can simply change the content of the file and then safe it. The next time the file will be loaded it will already be updated because for now these files are loaded at runtime. This means that you don't have to build the project or even reload the server.
 
 If you don't have a location outside your project to test your XML-Guis, no problem. GuiAPI has already build-in a location for you. Simply create the Folder `GuiAPI` inside your plugins-folder and inside this folder the folder `Guis`. Now you can put the .mgui-Files you want to test into this folder and by executing the Command /guixml \[FileName\] open it. **Important**: The File-Name must be without the FileType (.mgui)
+
+
+## Resources
+**This is build with [ANTLR 4](https://www.antlr.org)**  
+**Code for XML-Conversion:** [io.github.parzivalExe.guiApi.antlr.*](https://github.com/ParzivalExe/guiapi/tree/master/src/main/java/io/github/parzivalExe/guiApi/antlr)  
+**XML-Lexer:** [src/main/antlr4/XMLLexer.g4](https://github.com/ParzivalExe/guiapi/blob/master/src/main/antlr4/XMLLexer.g4)  
+**XML-Parser:** [src/main/antlr4/XMLParser.g4](https://github.com/ParzivalExe/guiapi/blob/master/src/main/antlr4/XMLParser.g4)  
+**Standard-Converter:** [io.github.parzivalExe.guiApi.antlr.converter.*](https://github.com/ParzivalExe/guiapi/tree/master/src/main/java/io/github/parzivalExe/guiApi/antlr/converter)  
