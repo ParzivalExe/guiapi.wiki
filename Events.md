@@ -135,6 +135,10 @@ Now, that were many different ways to implement `ComponentClickAction`. As you c
 
 But, if you are already fully invested in the Bukkit-Event System, you have also seen that it is not very difficult to use this System as well.
 
----
 
+## Resources
+**BukkitEvent-Classes:** [io.github.parzivalExe.guiApi.events.*](https://github.com/ParzivalExe/guiapi/tree/master/src/main/java/io/github/parzivalExe/guiApi/events)  
+**ClickAction-Interface:** [io.github.parzivalExe.guiApi.components.ComponentClickAction](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/ComponentClickAction.kt)
+
+---
 For an complete overview about all the events and what they do, you can check out what events are thrown by the different [Components](Component-Overview) by looking at their own chapters under the Events-Section.
