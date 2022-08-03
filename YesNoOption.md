@@ -55,8 +55,11 @@ You cal also (like with [AdditionalOptionsComponent](AdditionalOptionsComponent)
 
 `newInvTitle="{title}"` = sets the title of the new Inventory if `openOption` is set to NewInventory (example: `newInvTitle="TestTitle"`)
 
----
 
+## Resources
+**Component-Code:** [io.github.parzivalExe.guiApi.components.YesNoOption](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/YesNoOption.kt)
+
+---
 **RESPECT**, you have finished all Tutorials about Components. Now you are fully equipped to create complex Guis. If you want a deeper look into all the Options the Gui itself offers look [here](Advanced-Gui), or go [here](Own-Component) if you need a totally different Component and want to create your own.
 
 If you asked yourself what this XML-Stuff meant, than you should look [here](Guis%20from%20XML) for the introduction into creation of Guis through XML.
