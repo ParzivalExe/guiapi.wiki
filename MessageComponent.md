@@ -37,5 +37,8 @@ The fields you can change for this components are for one, of course, the messag
 `colorCodeChar="{ColorPrefix}"` = sets the colorCodePrefix this message should use when coloring it's message. **Important** is, that this can only be one character since it will be converted into a char in the final program (example: `colorCodeChar="&"`)
 
 ---
+## Resources
+**Component-Code:** [io.github.parzivalExe.guiApi.components.MessageComponent](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/MessageComponent.kt)
 
+---
 Great, now you know how to implement a MessageComponent with a few lines. Next Component on the List is the [TeleportComponent](TeleportComponent).
