@@ -75,7 +75,7 @@ Here is the xml-code for the example in implementation: `items="[BOOTS=315[400],
 
 ---
 ## Resources
-**Component-Code:** [io.github.parzivalExe.guiApi.components.GetItemComponent](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/GetItemComponent.kt)
+**Component-Code:** [io.github.parzivalExe.guiApi.components.GetItemComponent](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/GetItemComponent.kt)  
 **InvItemStack-Code:** [io.github.parzivalExe.guiApi.objects.InvItemStack](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/objects/InvItemStack.kt)
 
 ---
