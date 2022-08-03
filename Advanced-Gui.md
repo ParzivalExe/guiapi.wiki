@@ -45,6 +45,10 @@ To add a Component you can not only use `gui.addComponent(Component)` but also `
 
 Inside the `<Gui></Gui>`-Tag there should obviously be all the Components that this Gui contains :wink:
 
----
 
+## Resources
+**Gui-Code:** [io.github.parzivalExe.guiApi.Gui](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/Gui.kt)  
+**GuiManager-Code:** [io.github.parzivalExe.guiApi.GuiManager](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/GuiManager.kt)  
+
+---
 Now you are pretty good equipped to create amazing Guis with great Components. If you still want to learn more, you could now take a look at how to create [Guis from XML](Guis-from-XML) or how to create your [own Components](Own-Component)
