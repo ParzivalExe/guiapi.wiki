@@ -55,5 +55,8 @@ The complete explanation on how this works is in chapter [Events](Events).
 `place="{PLACE}"` = sets the place this Component should be placed at in the Gui (example: `place="4"`)
 
 ---
+## Resources
+**Component-Code:** [io.github.parzivalExe.guiApi.components.StaticComponent](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/StaticComponent.kt)
 
+---
 Great, now you know how to implement a StaticComponent with a few lines. Next Component on the List is [FreeSpaceComponent](FreeSpaceComponent)
