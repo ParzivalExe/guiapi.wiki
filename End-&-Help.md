@@ -17,3 +17,6 @@ API: <https://www.curseforge.com/minecraft/bukkit-plugins/guiapi-by-birdcraft33>
 Issues: <https://github.com/ParzivalExe/guiapi/issues>
 
 Wiki: <https://github.com/ParzivalExe/guiapi/wiki>
+
+## Licences
+[Lexer](https://github.com/ParzivalExe/guiapi/blob/master/src/main/antlr4/XMLLexer.g4) and [Parser](https://github.com/ParzivalExe/guiapi/blob/master/src/main/antlr4/XMLParser.g4) for [ANTLR4](https://www.antlr.org) were created by [Terence Parr](https://github.com/parrt?tab=overview&from=2022-07-01&to=2022-07-31) and uploaded to GitHub under the "[BSD-License](https://opensource.org/licenses/BSD-3-Clause)". The original Repository (which had Lexer and Parser for many languages) can't be found anymore unfortunately.
