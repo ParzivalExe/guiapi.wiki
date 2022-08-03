@@ -79,5 +79,9 @@ So, if we wanted to open your TestGui as created in [Guis from XML](Guis-from-XM
 ```
 
 ---
+## Resources
+**Component-Code:** [io.github.parzivalExe.guiApi.components.Folder](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/Folder.kt)  
+**ExternalGui-Code:** [io.github.parzivalExe.guiApi.ExternalGui](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/ExternalGui.kt)
 
+---
 Great, now you know how to implement a Folder with a few lines. Next Component on the List is [Settings](Settings)
