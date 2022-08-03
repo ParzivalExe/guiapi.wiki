@@ -36,7 +36,7 @@ And that's it. Everything else is handled through the `EventComponentClickedEven
 
 `closeGui="true|false"` = sets weather the Gui should be closed after the Component is clicked and the appropriate Event is fired (example: `closeGui="true"`)
 
----
+
 ## Resources
 **Component-Code:** [io.github.parzivalExe.guiApi.components.EventComponent](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/EventComponent.kt)
 
