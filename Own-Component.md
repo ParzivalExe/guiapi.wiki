@@ -436,3 +436,10 @@ Now, that's it. **YOU HAVE SURVIVED :confetti_ball::tada:**
 No really, if you really got to this point, that's one hell of an achievement. I know this API doesn't belong to the easiest to learn, but once you mastered it, you will never want to go without it, just like I never develop a Plugin without using it nowadays, which was kind of the idea in the beginning in general, because just making a UI was simply to complicated for me.
 
 Well, you can now proceed to [End & Help](End-&-Help) if you want to. If not, that is fully understandable :sweat_smile:
+
+
+## Resources
+**Component-Class:** [io.github.parzivalExe.guiApi.components.Component](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/Component.kt)  
+**XML-Annotations:** [io.github.parzivalExe.guiApi.antlr.interfaces.*](https://github.com/ParzivalExe/guiapi/tree/master/src/main/java/io/github/parzivalExe/guiApi/antlr/interfaces)  
+**Example-Component (in Java):** [io.github.parzivalExe.guiApi.components.ExecuteCommandComponent](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/ExecuteCommandComponent.java)  
+**Example-Command-Class (in Java):** [io.github.parzivalExe.guiApi.objects.Command](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/objects/Command.java)
