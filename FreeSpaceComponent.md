@@ -29,5 +29,8 @@ Now there is actually only one thing you can also change for the FreeSpaceCompon
 `forceNoFill="{true|false}"` = decides weather FillItem of Gui will fill this place or not (example: `forceNoFill="true"`)
 
 ---
+## Resources
+Component-Code: [io.github.parzivalExe.guiApi.FreeSpaceComponent](io/github/parzivalExe/guiApi/components/FreeSpaceComponent)
 
+---
 Great, now you know how to implement a FreeSpaceComponent with a few lines. Next Component on the List is [EventComponent](EventComponent).
