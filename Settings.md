@@ -56,5 +56,9 @@ Inside the Tag `<Settings>{Content}</Settings>` we must specify all the `Setting
 _Of course, in XML too you would implement a_ `description` _for every_ `SettingOption`_-Tag just like you would for a normal component in XML but in order to keep this more compact, I didn't do that in this example._
 
 ---
+## Resources
+**Component-Code:** [io.github.parzivalExe.guiApi.components.Settings](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/Settings.kt)  
+**SettingOption-Code:** [io.github.parzivalExe.guiApi.components.SettingOption](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/SettingOption.kt)
 
+---
 Great, now you know how to implement a Settings-Component with a few lines. Next Component on the List is the [YesNoSetting](YesNoSetting)
