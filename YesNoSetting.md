@@ -43,5 +43,8 @@ _By the way, this_ `YesNoSetting`_-Component we just created is also created if 
 `place="{PLACE}"` = sets the place this Component should be placed at in the Gui (example: `place="4"`)
 
 ---
+## Resources
+**Component-Code:** [io.github.parzivalExe.guiApi.components.YesNoSetting](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/YesNoSetting.kt)
 
+---
 Great, now you know how to implement a YesNoSetting with a few lines. Next Component on the List is the [AdditionalOptionsComponent](AdditionalOptionsComponent)
