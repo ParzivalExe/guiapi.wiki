@@ -149,7 +149,10 @@ There is one more topic we can talk over when it comes to Guis based on XML beca
 If you don't have a location outside your project to test your XML-Guis, no problem. GuiAPI has already build-in a location for you. Simply create the Folder `GuiAPI` inside your plugins-folder and inside this folder the folder `Guis`. Now you can put the .mgui-Files you want to test into this folder and by executing the Command /guixml \[FileName\] open it. **Important**: The File-Name must be without the FileType (.mgui)
 
 
-## Resources
+## Resources  
+**Example XML-Gui:** [src/main/resources/TestGui.mgui](https://github.com/ParzivalExe/guiapi/blob/master/src/main/resources/TestGui.mgui)  
+
+
 **This is build with [ANTLR 4](https://www.antlr.org)**  
 **Code for XML-Conversion:** [io.github.parzivalExe.guiApi.antlr.*](https://github.com/ParzivalExe/guiapi/tree/master/src/main/java/io/github/parzivalExe/guiApi/antlr)  
 **XML-Lexer:** [src/main/antlr4/XMLLexer.g4](https://github.com/ParzivalExe/guiapi/blob/master/src/main/antlr4/XMLLexer.g4)  
