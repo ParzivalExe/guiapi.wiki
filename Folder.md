@@ -78,7 +78,7 @@ So, if we wanted to open your TestGui as created in [Guis from XML](Guis-from-XM
 </io.github.parzivalExe.guiApi.components.Folder>
 ```
 
----
+
 ## Resources
 **Component-Code:** [io.github.parzivalExe.guiApi.components.Folder](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/Folder.kt)  
 **ExternalGui-Code:** [io.github.parzivalExe.guiApi.ExternalGui](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/ExternalGui.kt)
