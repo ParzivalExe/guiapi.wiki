@@ -74,5 +74,9 @@ Here is the xml-code for the example in implementation: `items="[BOOTS=315[400],
 `closeGui="true|false"` = determines weather the Gui should be closed when the player has interacted with the component once (example: `closeGui="false"`)
 
 ---
+## Resources
+**Component-Code:** [io.github.parzivalExe.guiApi.components.GetItemComponent](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/GetItemComponent.kt)
+**InvItemStack-Code:** [io.github.parzivalExe.guiApi.objects.InvItemStack](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/objects/InvItemStack.kt)
 
+---
 Great, now you know how to implement a GetItemComponent with a few (more) lines. Next Component on the List is the [Folder](Folder)
