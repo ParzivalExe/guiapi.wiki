@@ -30,7 +30,7 @@ Now there is actually only one thing you can also change for the FreeSpaceCompon
 
 
 ## Resources
-Component-Code: [io.github.parzivalExe.guiApi.components.FreeSpaceComponent](io/github/parzivalExe/guiApi/components/FreeSpaceComponent)
+Component-Code: [io.github.parzivalExe.guiApi.components.FreeSpaceComponent](https://github.com/ParzivalExe/guiapi/blob/master/src/main/java/io/github/parzivalExe/guiApi/components/FreeSpaceComponent.kt)
 
 ---
 Great, now you know how to implement a FreeSpaceComponent with a few lines. Next Component on the List is [EventComponent](EventComponent).
